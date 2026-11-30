@@ -88,7 +88,7 @@ AMZ_DISCLOSE = "As an Amazon Associate, The Q Salon earns from qualifying purcha
 
 # Journal pages, linked from the footer of every page.
 SEO_LINKS = [
-    ("blog.html", "The Q Journal"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
+    ("blog.html", "The Q Journal"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
     ("what-haircut-do-girls-like.html", "Most Attractive Haircuts for Men"), ("fade-vs-taper-which-is-better.html", "Fade vs Taper"),
     ("3-2-1-rule-mens-haircuts.html", "The 3-2-1 Haircut Rule"), ("haircuts-for-receding-hairline.html", "Haircuts for a Receding Hairline"),
     ("toupee-hair-system-guide.html", "Hair Systems & Toupees"), ("mens-grooming-gift-guide.html", "Grooming Gift Guide 2026"),
@@ -604,6 +604,35 @@ BLOG_POSTS = [
 # Nov 25 2026: articles written for queries the domain already ranks for in Search Console
 # (old URLs brought back as journal articles, plus two new gaps). Newest first.
 NEW_POSTS = [
+    {
+        "path": "mens-perm-guide.html",
+        "title": "Men's Perm: Types, Short Hair and How Long It Lasts · The Q Journal",
+        "meta": "What a men's perm is, the types (loose wave, spiral, root, twist), how long it lasts, how much hair you need, who should wait and the first 48 hours after.",
+        "crumb": "Men's perm guide",
+        "eyebrow": "Hair · Explained",
+        "h1": "Men's perm: what it is, and how long it really lasts.",
+        "lede": "The modern men's perm is loose texture, not a tight 1980s curl. Here's how it works, which type to ask for and how to keep it.",
+        "date": "2026-11-30",
+        "tags": ["mens perm", "perm for men", "male perm", "men's perm short hair", "how long does a perm last", "loose wave perm men"],
+        "intro": [
+            "A perm puts curl or wave into straight hair with chemistry instead of heat tools. For men it has quietly come back, but the look has changed. Most guys asking for one today want soft, messy texture on top with short sides, the kind of hair that looks like it air-dried well, not a uniform head of ringlets.",
+            "It's also more commitment than a haircut. The curl doesn't wash out, it grows out, and the process changes the hair itself. Here's what happens in the chair, which type suits which cut, and what to do in the days after.",
+        ],
+        "sections": [
+            ("What a perm actually does to your hair", "Hair holds its shape through bonds inside each strand. A perm solution loosens those bonds, the hair is wrapped around rods while it's soft, and a second product, the neutralizer, rebuilds the bonds around the rod's shape. That's why rod size decides the result: big rods give loose waves, small rods give tighter curls. A cold perm sets without heat. A digital or hot perm uses heated rods and is often used on very thick, straight hair.", []),
+            ("The types of men's perm", "A loose or body wave adds movement and fullness without obvious curl, and it's the safest first perm. A spiral perm gives defined, springy curls and needs more length. A root perm only treats the hair closest to the scalp for lift, so it fades fastest as the hair grows. A twist perm twists sections before wrapping for a rougher, more textured curl. A partial perm treats only the top, which is how most men wear it: curls on top, a fade or taper on the sides.", []),
+            ("How much hair you need", "The hair has to be long enough to wrap around a rod. Most men with a short back and sides grow the top out first, because there's nothing to perm on hair that's already clipper-short. On a shorter top, a loose wave or root perm is realistic. A spiral needs medium to long hair. If your stylist says it's too short to wrap cleanly, wait a few more weeks rather than forcing it: short ends wrapped badly frizz instead of curl.", []),
+            ("How long a perm lasts", "Typically three to six months. The permed hair keeps its shape until it's cut off, but every new inch grows in straight, so the curl slowly sits further from the scalp and looks looser. On a man's cut the sides go first, because they're trimmed short every few weeks anyway. Keep trimming the sides on your normal schedule, ask for only the ends to be tidied on top, and plan the next perm when the top looks more wave than curl.", []),
+            ("Who should skip it or wait", "Hair that's recently bleached, heavily highlighted, already breaking or very dry is the wrong starting point, and a good stylist will say no. Do one chemical service at a time and ask how long to leave between color and a perm. The American Academy of Dermatology says to rinse a perm off right away if it stings or burns badly and to see a dermatologist. If you have a scalp condition, sensitive skin or have reacted to a hair product before, talk to a dermatologist before booking one.", [14]),
+            ("The first 48 hours, and the routine after", "The curl is still setting for about two days. Don't wash or wet it, skip tight hats and leave it alone. After that, use a sulfate-free shampoo, condition every time you wash, and detangle with your fingers or a wide-tooth comb rather than a brush. Air-dry or diffuse on low heat. To style, work a light gel through damp hair, scrunch it up toward the scalp and don't touch it until it's dry. Chlorine is hard on permed hair, so rinse after a swim.", [7, 12]),
+            ("How to ask for it", "Bring photos of perms on men with hair like yours and the same haircut underneath, because a curl on long hair looks nothing like a curl on a cropped top. Say whether you want loose texture or real curl, and what the sides will be: a fade, a taper or longer. Ask what rod size they'll use, whether they'll test a strand first, and how long you'll be in the chair. Expect a few hours. Home perm kits are the riskiest way to try it.", []),
+        ],
+        "faq": [
+            ("How long does a men's perm last?", "Usually three to six months. It doesn't wash out; it grows out, so the curl looks looser as straight new hair comes in, and it's gone once the permed lengths are cut off."),
+            ("Can you perm short hair?", "Yes, if it's long enough to wrap around a rod. A loose wave or root perm works on a shorter top; a spiral perm needs medium to long hair."),
+            ("Does a perm damage your hair?", "It changes the structure of the hair, so it can leave it drier and more prone to breakage, especially on bleached or already damaged hair. Healthy hair, a professional and regular conditioning keep it in better shape. If your scalp burns or reacts, talk to a dermatologist."),
+        ],
+    },
     {
         "path": "best-pomade-for-men.html",
         "title": "Best Pomade for Men, by Hair Type and Hairstyle · The Q Journal",

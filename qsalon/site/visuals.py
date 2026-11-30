@@ -147,20 +147,38 @@ def oil_vs_balm_table():
     return (f'<figure class="chart"><p class="chart-t">Beard oil vs beard balm at a glance</p>'
             f'<div class="tbl"><table><thead><tr><th></th><th>Beard oil</th><th>Beard balm</th></tr></thead><tbody>{body}</tbody></table></div></figure>')
 
+def perm_types_table():
+    rows = [("Loose wave", "Movement and fullness, no obvious curl. The safest first perm."),
+            ("Spiral", "Defined, springy curls. Needs medium to long hair."),
+            ("Root perm", "Lift at the scalp only. Grows out fastest."),
+            ("Twist perm", "Rough, textured curl for a lived-in look."),
+            ("Partial", "Top only, sides left for a fade or taper.")]
+    body = "".join(f"<tr><th>{_e(a)}</th><td>{_e(b)}</td></tr>" for a, b in rows)
+    return (f'<figure class="chart"><p class="chart-t">Men\'s perm types at a glance</p>'
+            f'<div class="tbl"><table><thead><tr><th>Type</th><th>What you get</th></tr></thead><tbody>{body}</tbody></table></div>'
+            f'<figcaption>An editorial guide, not a rule. Rod size and your hair type change the result.</figcaption></figure>')
+
 # ---------- per-article plan ----------
 # hero: photo name; inline: {after_section_number: [html, ...]} (0 = after the intro);
 # sources: outbound references; related: internal articles for the cards and the "read next" callout.
 AAD_MPHL = ("American Academy of Dermatology: Male pattern hair loss", "https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment")
 AAD_HAIRLOSS = ("American Academy of Dermatology: How to treat hair loss", "https://www.aad.org/public/diseases/hair-loss/treatment")
+AAD_PERM = ("American Academy of Dermatology: Coloring and perming tips", "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips")
+CA_PERM = ("California Board of Barbering and Cosmetology: Permanent waving safety", "https://barbercosmo.ca.gov/forms_pubs/permwav_lfs11.pdf")
+WEBMD_PERM = ("WebMD: What to know about hair perms", "https://www.webmd.com/beauty/what-to-know-hair-perms")
 HARVARD_HL = ("Harvard Health: Treating hair loss in men, what works?", "https://www.health.harvard.edu/mens-health/treating-hair-loss-in-men-what-works")
 AAD_RAZOR = ("American Academy of Dermatology: Razor bump remedies", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-remedies")
 AAD_RAZOR_PREV = ("American Academy of Dermatology: 6 razor bump prevention tips", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-prevention")
 AAD_SHAVE = ("American Academy of Dermatology: How to shave", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-shave")
 
 PLAN = {
+    "mens-perm-guide.html": dict(hero="curly-hair-low-taper",
+        inline={1: ["PHOTO:barbershop-interior|A perm is a chair job: rods, solution, then a neutralizer to set the shape."], 2: ["CHART:perm_types"]},
+        sources=[AAD_PERM, WEBMD_PERM, CA_PERM],
+        related=["fade-vs-taper-which-is-better.html", "best-pomade-for-men.html", "what-haircut-should-i-get.html"]),
     "best-pomade-for-men.html": dict(hero="pomade-hands-combed-back",
         inline={1: ["CHART:hold_shine"], 3: ["PHOTO:humid-morning-clay|Matte products with real grip outlast high shine on humid days."]},
-        related=["pomade-vs-clay-vs-gel.html", "haircuts-for-receding-hairline.html", "what-haircut-should-i-get.html"]),
+        related=["pomade-vs-clay-vs-gel.html", "haircuts-for-receding-hairline.html", "mens-perm-guide.html"]),
     "pomade-vs-clay-vs-gel.html": dict(hero="styling-products-counter",
         inline={0: ["CHART:hold_shine"], 2: ["PHOTO:humid-morning-clay|Clay and powder hold up best when the air is wet."]},
         related=["best-pomade-for-men.html", "fade-vs-taper-which-is-better.html", "3-2-1-rule-mens-haircuts.html"]),
@@ -196,7 +214,7 @@ PLAN = {
 DEFAULT_HERO = "grooming-shelf-morning"
 
 CHARTS = {"hold_shine": hold_shine_chart, "trend": trend_chart, "guards": guard_chart,
-          "fades": fade_heights, "faces": face_shapes, "oil_balm": oil_vs_balm_table}
+          "fades": fade_heights, "faces": face_shapes, "oil_balm": oil_vs_balm_table, "perm_types": perm_types_table}
 
 def render_inline(token):
     kind, _, val = token.partition(":")
