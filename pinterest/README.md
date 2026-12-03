@@ -1,0 +1,103 @@
+# Pinterest auto-posting: state and tools
+
+Rebuilt Dec 3 2026, after the Higgsfield sandbox lost `~/pins` (sandbox workspaces expire, so state can't live only in the sandbox).
+
+**Source of truth: GitHub `kbursteinsr-svg/ka-assets`, folder `pinterest/`** (public repo, so the sandbox can `curl` these files from raw.githubusercontent.com, and commits here never trigger a Netlify or Cloudflare deploy).
+
+| File | What |
+|---|---|
+| `queue.json` | Every pin: id, account (`qj` / `fhf` / `bir`), kind (image/video), status (queued/posted), posted_at, pin_id, board_id, title, description, alt_text, link, image_url (hosted), plus design/source fields |
+| `render.js` | One renderer for both accounts (Playwright, 1000x1500). Templates: `qj-photo`, `qj-list`, `qj-chart`, `qj-vs`, `fhf-product` |
+| `qj/q_batch*.json`, `fhf/fhf_batch*.json` | Design inputs for each batch (copy, photo path, layout) |
+| `README.md` | This file |
+
+The Higgsfield sandbox `~/pins` is scratch space only. If it is missing, restore it (below). Never treat a missing sandbox folder as a lost queue.
+
+## Accounts (Zapier app PinterestCLIAPI, Pinterest API v5)
+
+**The Q Journal** @theqjournal, connection_id `02f35e70-c947-869b-b392-cdd9d2cd03f4`, site https://www.theqsalonsrq.com
+- Men's Haircuts 2026 `226235649970704481`
+- Fade vs Taper Haircuts `226235649970704483`
+- Haircuts for Receding Hairline & Thinning Hair `226235649970704484`
+- Men's Hair Products: Pomade, Clay, Gel `226235649970704485`
+- Beard Care for Men `226235649970704487`
+- Men's Grooming Gift Ideas `226235649970704488`
+- Men's Grooming Charts & Guides `226235649970704489`
+- Brand: navy #14202e, brass #b08d57 / #d6b984, stone #e8e3db; Marcellus headlines, Hanken Grotesk body, DM Mono labels.
+- Photos: `https://www.theqsalonsrq.com/assets/editorial/<name>.jpg` (same names on `https://q-journal-media.netlify.app/editorial/<name>.jpg`). Known names: grooming-gifts-wrapped, textured-crop-rooftop, styling-products-counter, hair-system-workbench, low-taper-barber-chair, choosing-a-haircut-mirror, beard-oil-and-balm, clipper-guards-flat-lay, humid-morning-clay, receding-hairline-textured-crop, high-skin-fade-profile, pomade-hands-combed-back.
+
+**Florida Home Finds** @floridahomefinds, connection_id `02a28ade-9698-8e28-bbd2-e18a321491ca`
+- Florida Humidity & Mold Prevention `517773357099381388`
+- Hurricane Season Home Prep `517773357099381389`
+- Kitchen Upgrades on a Budget `517773357099381390`
+- Bathroom Upgrade Ideas `517773357099381391`
+- Florida Outdoor Living & Lighting `517773357099381392`
+- Guest Room & Home Office Finds `517773357099381393`
+- Brand: green #1E3A2F, cream #F5EFE4, amber #D9922E; Gelasio + DM Sans.
+
+**Build It Right FL**: not connected yet (onboarding steps are in the scheduled task prompt). When onboarded, add its connection_id and board ids here.
+
+## Restore the sandbox (when `~/pins` is missing)
+
+```bash
+mkdir -p ~/pins/qj ~/pins/fhf && cd ~/pins
+R=https://raw.githubusercontent.com/kbursteinsr-svg/ka-assets/main/pinterest
+for f in render.js queue.json README.md; do curl -sf -o $f $R/$f; done
+npm i --silent @fontsource/marcellus @fontsource/hanken-grotesk @fontsource/dm-mono @fontsource/gelasio @fontsource/dm-sans
+```
+Then fetch whichever batch file you need (`$R/qj/q_batch2.json` etc.). Photos are re-downloaded from their source URLs.
+
+Sandbox Playwright gotcha: `require('playwright')` in ~/node_modules is newer than the installed browser. `render.js` already points `executablePath` at `/ms-playwright/chromium_headless_shell-1243/...`; if that folder changes, run `ls /ms-playwright` and update it.
+
+## Make new pins
+
+1. Add items to a new batch file (`qj/q_batchN.json` or `fhf/fhf_batchN.json`) with `photo` paths relative to the batch file (put photos in `qj/img/` or `fhf/img/`).
+2. `node render.js qj/q_batchN.json out/qj [id1,id2]` renders PNGs. Convert to JPG (`convert x.png -quality 88 x.jpg`).
+3. Look at a contact sheet before using any pin (`montage ... -geometry 300x450+6+6`, keep it under 512 KB for image_paths).
+4. Host: `media_upload` (files[] up to 20), then in ONE sandbox command PUT each file with
+   `-H 'Content-Type: image/jpeg' -H 'If-None-Match: *' --data-binary @file '<upload_url>'` (the URL signs if-none-match), then `media_confirm`. Use the cloudfront `url` as image_url.
+5. Add rows to `queue.json` as `queued` and commit the batch file + queue.json to ka-assets.
+
+## Post a pin
+
+POST `https://api.pinterest.com/v5/pins` with execute_zapier_write_action, action `_zap_raw_request`, params `{fail_on_errors:"false", method:"POST", url, headers:{"Content-Type":"application/json"}, body:<JSON string>}` and the account's connection_id. Body: board_id, title (<100 chars), description, alt_text, link, media_source `{source_type:"image_url", url}`. 201 = posted; save `id` as pin_id in queue.json right away.
+
+Reads (GET) go through execute_zapier_read_action with the same action. `GET /v5/pins?page_size=100` lists an account's pins (useful to rebuild history).
+
+## Video pins
+
+Videos must be under 1 MB (ffmpeg: scale to 720 wide, `-crf 30 -preset veryfast`, trim if needed).
+1. Upload with `code_action_pinterestcliapi__upload_video_media` (account's connection_id); it returns a media_id.
+2. GET `https://api.pinterest.com/v5/media/<media_id>` until `status` is `succeeded`.
+3. POST /v5/pins with `media_source {source_type:"video_id", media_id:"<id>", cover_image_url:"<hosted jpg>"}`.
+At most one video pin per account per day. Q Journal reels only (`ka-assets/qsalon/reels/*qj-*`), never ones with a stylist, booking card or prices.
+
+## Links
+
+- Q Journal: `https://www.theqsalonsrq.com/<slug>?utm_source=pinterest&utm_medium=social&utm_campaign=pins`
+- Florida Home Finds (Awin): `https://www.awin1.com/cread.php?awinmid=<mid>&awinaffid=3035783&ued=<urlencoded product url>&clickref=fhf-pin-<slug>`
+  - mids: Argendon 126513, AlorAir 104549, King Koil 115216, Sunaofe 122512, Lumary 98239 (Awin, joined Nov 29; preferred over the CJ link `https://www.jdoqocy.com/click-101212166-15882302`), Rara RTA 115106, Cozeware 123618.
+  - Check from the sandbox that each link lands on the product (`curl -sL -o /dev/null -w '%{url_effective}'`). Use `www.lumarysmart.com` in ued.
+- Shopify stores expose `https://<store>/products/<handle>.json` (price, images, availability): works for lumarysmart.com, argendon.com, kingkoilairbeds.com. sunaofe.com .json returned non-JSON on Dec 3; rarartacabinets.com is not Shopify (WordPress) and cozeware.com redirects; open their product pages instead.
+
+## Season calendar (pin 6 to 10 weeks ahead)
+
+| Window to start pinning | Topic | Accounts |
+|---|---|---|
+| Mid Oct to mid Dec | Holiday gifts, guest rooms, holiday lighting | QJ gift guide; FHF guest room, outdoor lighting |
+| Early Jan to Feb 10 | Valentine's gifts, date-night haircuts | QJ |
+| Late Jan to Mar | New-year refresh, kitchen and bath upgrades | FHF kitchen, bathroom |
+| Mid Mar to May | Summer haircuts, humidity-proof styling | QJ |
+| Early Apr to Jun 1 | Hurricane season prep (season starts Jun 1) | FHF hurricane, humidity |
+| Mid Apr to mid Jun | Father's Day gifts (3rd Sunday of June) | QJ gift guide; FHF home office |
+| Jun to Sep | Mold and humidity, lanai and outdoor living | FHF |
+| Late Jul to Sep | Back to school/work haircuts | QJ |
+| Mid Oct onward | Holiday gifts again | both |
+
+## Rules
+
+No health claims; hair-loss topics say to talk to a dermatologist. FHF descriptions start with "#ad", say "I may earn a commission if you buy through this link.", show only a price seen on the merchant page that day with the date, and never claim the product was tested or owned. Never post to Facebook, Instagram or TikTok from this workflow; never delete pins or boards.
+
+## Log
+
+- 2026-12-03: rebuilt. History recovered from the API (QJ 5 pins Nov 28 to 30, FHF 4 pins Nov 29 to 30). Batch q_batch2 (12 QJ designs) and fhf_batch3 (7 Lumary/Argendon products) rendered and hosted; posted 3 QJ + 2 FHF.

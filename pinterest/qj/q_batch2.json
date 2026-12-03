@@ -1,0 +1,294 @@
+[
+ {
+  "id": "qj-gift-a",
+  "tpl": "qj-photo",
+  "photo": "img/grooming-gifts-wrapped.jpg",
+  "kicker": "Holiday gift guide",
+  "headline": "Grooming gifts, sorted by the guy",
+  "article": "mens-grooming-gift-guide",
+  "board": "226235649970704488",
+  "title": "Men's Grooming Gift Ideas, Sorted by the Guy You're Shopping For",
+  "description": "Grooming gifts for men that actually get used: picks for the beard guy, the pomade guy and the guy who needs a good trimmer. A quick holiday gift guide for dads, brothers and boyfriends.",
+  "alt": "Wrapped men's grooming gifts on a dark table"
+ },
+ {
+  "id": "qj-321-chart",
+  "tpl": "qj-chart",
+  "kicker": "Clipper guard guide",
+  "headline": "The 3-2-1 haircut rule",
+  "sub": "Number 3 on top, 2 on the sides, 1 at the edges and neckline.",
+  "rows": [
+   [
+    "#3 guard, top",
+    "about 9.5 mm",
+    100
+   ],
+   [
+    "#2 guard, sides",
+    "about 6 mm",
+    63
+   ],
+   [
+    "#1 guard, edges and neckline",
+    "about 3 mm",
+    32
+   ]
+  ],
+  "note": "Approximate length each guard leaves. Sizes vary slightly by clipper brand.",
+  "article": "3-2-1-rule-mens-haircuts",
+  "board": "226235649970704489",
+  "title": "3-2-1 Haircut Rule: Clipper Guard Lengths Chart",
+  "description": "What the 3-2-1 men's haircut leaves on top, on the sides and at the neckline, in millimetres. Save this clipper guard chart for your next barber visit or at-home buzz cut.",
+  "alt": "Chart of clipper guard lengths for the 3-2-1 men's haircut",
+  "photo": "img/clipper-guards-flat-lay.jpg",
+  "pos": "center 30%",
+  "size": 88
+ },
+ {
+  "id": "qj-girls-a",
+  "tpl": "qj-photo",
+  "photo": "img/textured-crop-rooftop.jpg",
+  "kicker": "Men's haircuts 2026",
+  "headline": "The most attractive haircuts for men",
+  "size": 92,
+  "article": "what-haircut-do-girls-like",
+  "board": "226235649970704481",
+  "title": "Most Attractive Haircuts for Men in 2026",
+  "description": "The textured crop, the classic side part, the low taper and more: the most attractive men's haircuts and what matters more than the style itself.",
+  "alt": "Man with a textured crop haircut on a rooftop"
+ },
+ {
+  "id": "qj-styling-list",
+  "tpl": "qj-list",
+  "photo": "img/styling-products-counter.jpg",
+  "kicker": "Hair product guide",
+  "headline": "Pomade, clay, gel or powder?",
+  "items": [
+   [
+    "Cut to be combed",
+    "Choose pomade for a clean, shiny finish."
+   ],
+   [
+    "Cut to be messy or textured",
+    "Choose clay for matte hold that handles humidity."
+   ],
+   [
+    "Fine or flat hair",
+    "Add a pinch of powder at the roots for lift."
+   ],
+   [
+    "Has to stay put all day",
+    "Choose an alcohol-free gel on damp hair."
+   ],
+   [
+    "Start with a pea-sized amount",
+    "Too much product is why most styles fall by noon."
+   ]
+  ],
+  "article": "pomade-vs-clay-vs-gel",
+  "board": "226235649970704485",
+  "title": "Pomade vs Clay vs Gel: Which Men's Hair Product to Use",
+  "description": "Pick the right men's hair product in ten seconds: pomade for combed styles, clay for texture, powder for fine hair and gel for all-day hold. Includes the one mistake that ruins most styles.",
+  "alt": "Men's hair styling products on a bathroom counter"
+ },
+ {
+  "id": "qj-toupee-a",
+  "tpl": "qj-photo",
+  "photo": "img/hair-system-workbench.jpg",
+  "kicker": "Hair systems explained",
+  "headline": "How men's hair systems actually work",
+  "size": 92,
+  "article": "toupee-hair-system-guide",
+  "board": "226235649970704484",
+  "title": "Toupees and Hair Systems for Men: How They Work",
+  "description": "The three base types, how a men's hair system is attached, how long one lasts and how to get one that looks real. For hair loss questions, talk to a dermatologist first.",
+  "alt": "Men's hair system on a workbench with styling tools"
+ },
+ {
+  "id": "qj-fade-vs",
+  "tpl": "qj-vs",
+  "photo": "img/low-taper-barber-chair.jpg",
+  "kicker": "Know what to ask for",
+  "headline": "Fade vs taper",
+  "size": 110,
+  "a": {
+   "title": "Taper",
+   "lines": [
+    "Shortens only the edges: neckline and around the ears.",
+    "Keeps length on the sides.",
+    "Grows out gracefully, about four weeks between cuts."
+   ]
+  },
+  "b": {
+   "title": "Fade",
+   "lines": [
+    "Takes the sides down to very short or skin.",
+    "Low, mid or high: the higher, the bolder.",
+    "Needs a touch-up every two to three weeks."
+   ]
+  },
+  "article": "fade-vs-taper-which-is-better",
+  "board": "226235649970704483",
+  "title": "Fade vs Taper Haircut: Side-by-Side Comparison",
+  "description": "A taper shortens just the edges; a fade takes the sides down to skin. Compare the two men's haircuts side by side and see how often each needs a touch-up.",
+  "alt": "Man with a low taper haircut in a barber chair"
+ },
+ {
+  "id": "qj-gift-list",
+  "tpl": "qj-list",
+  "photo": "img/grooming-gifts-wrapped.jpg",
+  "pos": "center 70%",
+  "kicker": "Gift ideas for men",
+  "headline": "A grooming gift for every kind of guy",
+  "size": 68,
+  "items": [
+   [
+    "The beard guy",
+    "A daily beard oil or a conditioning kit."
+   ],
+   [
+    "The pomade guy",
+    "A classic barbershop pomade."
+   ],
+   [
+    "The textured, matte look",
+    "A styling clay or texture powder."
+   ],
+   [
+    "The guy who skips sunscreen",
+    "A daily moisturizer with SPF 30."
+   ],
+   [
+    "Upkeep between cuts",
+    "A waterproof trimmer."
+   ]
+  ],
+  "article": "mens-grooming-gift-guide",
+  "board": "226235649970704488",
+  "title": "Grooming Gift Ideas for Men: One for Every Type of Guy",
+  "description": "Stuck on a gift for him? Match the grooming gift to the guy: beard oil, pomade, styling clay, SPF moisturizer or a trimmer. Easy Christmas gift ideas for men.",
+  "alt": "Wrapped grooming gifts with a list of gift ideas for men"
+ },
+ {
+  "id": "qj-face-list",
+  "tpl": "qj-list",
+  "photo": "img/choosing-a-haircut-mirror.jpg",
+  "pos": "center 35%",
+  "kicker": "Face shape guide",
+  "headline": "The best haircut for your face shape",
+  "size": 68,
+  "items": [
+   [
+    "Oval",
+    "Almost anything works. Skip heavy fringes."
+   ],
+   [
+    "Round",
+    "Add height on top, keep the sides tight."
+   ],
+   [
+    "Square",
+    "Classic cuts: side part, crew cut, low taper."
+   ],
+   [
+    "Long",
+    "Keep the top moderate, leave some length on the sides."
+   ],
+   [
+    "Heart or diamond",
+    "Medium length with texture, or add a beard."
+   ]
+  ],
+  "article": "what-haircut-should-i-get",
+  "board": "226235649970704489",
+  "title": "Men's Haircut Face Shape Chart: Oval, Round, Square, Long",
+  "description": "A quick face shape guide for men's haircuts: what to ask for with an oval, round, square, long or heart-shaped face. Save it before your next haircut.",
+  "alt": "Man studying his face shape in a barbershop mirror"
+ },
+ {
+  "id": "qj-beard-vs",
+  "tpl": "qj-vs",
+  "photo": "img/beard-oil-and-balm.jpg",
+  "kicker": "Beard care basics",
+  "headline": "Beard oil vs beard balm",
+  "size": 84,
+  "a": {
+   "title": "Oil",
+   "lines": [
+    "The daily step.",
+    "Softens the beard and the skin under it.",
+    "Best for short beards and stubble."
+   ]
+  },
+  "b": {
+   "title": "Balm",
+   "lines": [
+    "Shape and control.",
+    "Tames flyaways and holds shape.",
+    "Best for longer beards. Use both together."
+   ]
+  },
+  "article": "beard-oil-vs-beard-balm",
+  "board": "226235649970704487",
+  "title": "Beard Oil vs Beard Balm: Which One You Need",
+  "description": "Beard oil softens skin and short beards; beard balm shapes and holds longer ones. Here's the difference at a glance and when to use both.",
+  "alt": "Beard oil and beard balm side by side"
+ },
+ {
+  "id": "qj-321-a",
+  "tpl": "qj-photo",
+  "photo": "img/clipper-guards-flat-lay.jpg",
+  "kicker": "Low-maintenance haircuts",
+  "headline": "The 3-2-1 rule, explained",
+  "article": "3-2-1-rule-mens-haircuts",
+  "board": "226235649970704481",
+  "title": "3-2-1 Haircut for Men: What to Ask Your Barber",
+  "description": "The 3-2-1 men's haircut is a short, graduated buzz that grows out evenly. Here's what each number means, how to ask for it and how to do it at home.",
+  "alt": "Clipper guards laid out on a counter"
+ },
+ {
+  "id": "qj-humid-a",
+  "tpl": "qj-photo",
+  "photo": "img/humid-morning-clay.jpg",
+  "kicker": "Styling in humidity",
+  "headline": "Hair products that hold in humidity",
+  "size": 92,
+  "article": "pomade-vs-clay-vs-gel",
+  "board": "226235649970704485",
+  "title": "Best Men's Hair Products for Humidity: Clay vs Pomade",
+  "description": "Why matte clay and styling powder outlast high-shine pomade in humid weather, and when to switch to gel. A men's hair product guide for hot, wet climates.",
+  "alt": "Man working styling clay into his hair on a humid morning"
+ },
+ {
+  "id": "qj-receding-list",
+  "tpl": "qj-list",
+  "photo": "img/receding-hairline-textured-crop.jpg",
+  "pos": "center 30%",
+  "kicker": "Receding hairline",
+  "headline": "4 haircuts that work with a receding hairline",
+  "size": 64,
+  "items": [
+   [
+    "The buzz cut",
+    "Same short length everywhere, so the hairline stops standing out."
+   ],
+   [
+    "The crew cut",
+    "A little more length at the front, short tapered sides."
+   ],
+   [
+    "Textured crop, short fringe",
+    "A short, choppy fringe brought forward covers a receding temple."
+   ],
+   [
+    "A short fade on the sides",
+    "Tight sides make the top look fuller by contrast."
+   ]
+  ],
+  "article": "haircuts-for-receding-hairline",
+  "board": "226235649970704484",
+  "title": "4 Haircuts for a Receding Hairline (Men)",
+  "description": "The buzz, the crew cut, the textured crop and a short fade: men's haircuts that make a receding hairline less noticeable. For hair loss itself, talk to a dermatologist.",
+  "alt": "Man with a textured crop haircut and a receding hairline"
+ }
+]
