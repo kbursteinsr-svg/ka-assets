@@ -101,3 +101,4 @@ No health claims; hair-loss topics say to talk to a dermatologist. FHF descripti
 ## Log
 
 - 2026-12-03: rebuilt. History recovered from the API (QJ 5 pins Nov 28 to 30, FHF 4 pins Nov 29 to 30). Batch q_batch2 (12 QJ designs) and fhf_batch3 (7 Lumary/Argendon products) rendered and hosted; posted 3 QJ + 2 FHF.
+- 2026-12-03 (evening run): today's 5 pins were already posted by the rebuild run, so nothing posted. FHF queue was at 5; queued 1 Rara RTA kitchen cabinet pin (fhf_batch4). No Build It Right connection yet.

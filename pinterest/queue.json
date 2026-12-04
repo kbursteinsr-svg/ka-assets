@@ -472,5 +472,27 @@
   "batch": "fhf/fhf_batch3.json",
   "queued_at": "2026-12-03",
   "link_checked": "2026-12-03"
+ },
+ {
+  "id": "fhf-rara-brixton-sage",
+  "account": "fhf",
+  "kind": "image",
+  "status": "queued",
+  "design": "fhf-product",
+  "product": "Rara RTA Brixton Sage Green Kitchen Cabinets",
+  "product_url": "https://www.rarartacabinets.com/brixton-sage-green-kitchen-cabinets/",
+  "price_seen": "$3,863.38 (10 ft basic kitchen), 2026-12-03",
+  "headline": "Sage green shaker cabinets, shipped assembled",
+  "board_id": "517773357099381390",
+  "title": "Sage Green Kitchen Cabinets: Rara RTA Brixton Pre-Assembled Shaker",
+  "description": "#ad Sage green shaker kitchen cabinets that arrive pre-assembled, with plywood boxes and soft-close hinges; a 10 ft basic kitchen started at $3,863.38 on rarartacabinets.com as of Dec 3 2026. I may earn a commission if you buy through this link.",
+  "alt_text": "Sage green shaker kitchen cabinets with brass hardware in a bright kitchen",
+  "link": "https://www.awin1.com/cread.php?awinmid=115106&awinaffid=3035783&ued=https%3A%2F%2Fwww.rarartacabinets.com%2Fbrixton-sage-green-kitchen-cabinets%2F&clickref=fhf-pin-rara-brixton-sage",
+  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/b3a723c9-fd34-49f4-9f5f-6291eac6ae33.jpg",
+  "batch": "fhf/fhf_batch4.json",
+  "queued_at": "2026-12-03",
+  "link_checked": "2026-12-03",
+  "posted_at": null,
+  "pin_id": null
  }
 ]
