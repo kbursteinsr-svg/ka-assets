@@ -171,7 +171,7 @@
   "id": "qj-styling-list",
   "account": "qj",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "qj-list",
   "article": "pomade-vs-clay-vs-gel",
   "photo": "img/styling-products-counter.jpg",
@@ -183,13 +183,15 @@
   "link": "https://www.theqsalonsrq.com/pomade-vs-clay-vs-gel?utm_source=pinterest&utm_medium=social&utm_campaign=pins",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/b8797dde-63c0-4594-b212-1d8937d33aee.jpg",
   "batch": "qj/q_batch2.json",
-  "queued_at": "2026-12-03"
+  "queued_at": "2026-12-03",
+  "posted_at": "2026-12-04",
+  "pin_id": "226235581279341607"
  },
  {
   "id": "qj-toupee-a",
   "account": "qj",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "qj-photo",
   "article": "toupee-hair-system-guide",
   "photo": "img/hair-system-workbench.jpg",
@@ -201,13 +203,15 @@
   "link": "https://www.theqsalonsrq.com/toupee-hair-system-guide?utm_source=pinterest&utm_medium=social&utm_campaign=pins",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/61704cdf-10dd-41d9-ac43-ccceac03f458.jpg",
   "batch": "qj/q_batch2.json",
-  "queued_at": "2026-12-03"
+  "queued_at": "2026-12-03",
+  "posted_at": "2026-12-04",
+  "pin_id": "226235581279341608"
  },
  {
   "id": "qj-fade-vs",
   "account": "qj",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "qj-vs",
   "article": "fade-vs-taper-which-is-better",
   "photo": "img/low-taper-barber-chair.jpg",
@@ -219,7 +223,9 @@
   "link": "https://www.theqsalonsrq.com/fade-vs-taper-which-is-better?utm_source=pinterest&utm_medium=social&utm_campaign=pins",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/62100ce9-344c-4dc4-b9f6-9c21dff97b6a.jpg",
   "batch": "qj/q_batch2.json",
-  "queued_at": "2026-12-03"
+  "queued_at": "2026-12-03",
+  "posted_at": "2026-12-04",
+  "pin_id": "226235581279341610"
  },
  {
   "id": "qj-gift-list",
@@ -377,7 +383,7 @@
   "id": "fhf-lumary-fan",
   "account": "fhf",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "fhf-product",
   "product": "Lumary Smart WiFi Bathroom Exhaust Fan with Light",
   "product_url": "https://www.lumarysmart.com/products/lumary-smart-wifi-bathroom-exhaust-fan-with-light",
@@ -391,13 +397,15 @@
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/b6fb57dc-2bbf-48ca-9041-075940ce9266.jpg",
   "batch": "fhf/fhf_batch3.json",
   "queued_at": "2026-12-03",
-  "link_checked": "2026-12-03"
+  "link_checked": "2026-12-03",
+  "posted_at": "2026-12-04",
+  "pin_id": "517773288435747829"
  },
  {
   "id": "fhf-argendon-vb",
   "account": "fhf",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "fhf-product",
   "product": "Argendon 12 Mil Crawl Space Vapor Barrier",
   "product_url": "https://argendon.com/products/argendon-12-mil-vapor-barrier",
@@ -411,7 +419,9 @@
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/f48c5119-9be1-490e-a21a-9ecd2ada6793.jpg",
   "batch": "fhf/fhf_batch3.json",
   "queued_at": "2026-12-03",
-  "link_checked": "2026-12-03"
+  "link_checked": "2026-12-03",
+  "posted_at": "2026-12-04",
+  "pin_id": "517773288435747830"
  },
  {
   "id": "fhf-lumary-perm",
@@ -494,5 +504,65 @@
   "link_checked": "2026-12-03",
   "posted_at": null,
   "pin_id": null
+ },
+ {
+  "id": "fhf-alorair-mp35",
+  "account": "fhf",
+  "kind": "image",
+  "status": "queued",
+  "design": "fhf-product",
+  "product": "AlorAir Helios MP35",
+  "product_url": "https://www.alorair.com/product-details/alorair-helios-mp35",
+  "price_seen": "$359.75 at alorair.com, Dec 4 2026",
+  "headline": "A dehumidifier with a pump for musty rooms",
+  "board_id": "517773357099381388",
+  "title": "Dehumidifier with Pump for Florida Homes: AlorAir Helios MP35",
+  "description": "#ad A compact dehumidifier with a built-in pump for a garage, storage room or crawl space, rated for up to 1,000 sq ft; $359.75 on alorair.com as of Dec 4 2026. I may earn a commission if you buy through this link.",
+  "alt_text": "AlorAir Helios MP35 dehumidifier with drain hose",
+  "link": "https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3035783&ued=https%3A%2F%2Fwww.alorair.com%2Fproduct-details%2Falorair-helios-mp35&clickref=fhf-pin-alorair-helios-mp35",
+  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/5459bc43-d145-4ee6-9e99-cc2780c17d24.jpg",
+  "batch": "fhf/fhf_batch5.json",
+  "queued_at": "2026-12-04",
+  "link_checked": "2026-12-04"
+ },
+ {
+  "id": "fhf-alorair-hd35ps",
+  "account": "fhf",
+  "kind": "image",
+  "status": "queued",
+  "design": "fhf-product",
+  "product": "AlorAir Sentinel HD35PS Wi-Fi",
+  "product_url": "https://www.alorair.com/product-details/alorair-sentinel-hd35ps-wifi",
+  "price_seen": "$454.47 at alorair.com, Dec 4 2026",
+  "headline": "Check crawl space humidity from your phone",
+  "board_id": "517773357099381388",
+  "title": "Wi-Fi Crawl Space Dehumidifier: AlorAir Sentinel HD35PS",
+  "description": "#ad A crawl space dehumidifier with a free Wi-Fi app, so you can keep an eye on humidity under a Florida home without crawling down there; $454.47 on alorair.com as of Dec 4 2026. I may earn a commission if you buy through this link.",
+  "alt_text": "AlorAir Sentinel HD35PS Wi-Fi dehumidifier next to a phone app",
+  "link": "https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3035783&ued=https%3A%2F%2Fwww.alorair.com%2Fproduct-details%2Falorair-sentinel-hd35ps-wifi&clickref=fhf-pin-alorair-sentinel-hd35ps-wifi",
+  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/fc94ee8f-d5be-4f90-a46b-741802c31dbc.jpg",
+  "batch": "fhf/fhf_batch5.json",
+  "queued_at": "2026-12-04",
+  "link_checked": "2026-12-04"
+ },
+ {
+  "id": "fhf-alorair-whd100",
+  "account": "fhf",
+  "kind": "image",
+  "status": "queued",
+  "design": "fhf-product",
+  "product": "AlorAir Sentinel WHD 100",
+  "product_url": "https://www.alorair.com/product-details/alorair-sentinel-whd-100",
+  "price_seen": "$1,199 at alorair.com, Dec 4 2026",
+  "headline": "One dehumidifier for the whole house",
+  "board_id": "517773357099381388",
+  "title": "Whole House Dehumidifier for Florida Humidity: AlorAir Sentinel WHD 100",
+  "description": "#ad A ducted whole house dehumidifier rated for up to 2,300 sq ft, built for humid Florida homes where one room unit is not enough; $1,199 on alorair.com as of Dec 4 2026. I may earn a commission if you buy through this link.",
+  "alt_text": "AlorAir Sentinel WHD 100 whole house dehumidifier with filter and controller",
+  "link": "https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3035783&ued=https%3A%2F%2Fwww.alorair.com%2Fproduct-details%2Falorair-sentinel-whd-100&clickref=fhf-pin-alorair-sentinel-whd-100",
+  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/46df5012-9f9c-4e8c-875c-4a5dac85392e.jpg",
+  "batch": "fhf/fhf_batch5.json",
+  "queued_at": "2026-12-04",
+  "link_checked": "2026-12-04"
  }
 ]
