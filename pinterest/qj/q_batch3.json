@@ -1,0 +1,94 @@
+[
+ {
+  "id": "qj-perm-a",
+  "tpl": "qj-photo",
+  "photo": "img/curly-hair-low-taper.jpg",
+  "kicker": "Men's perm guide",
+  "headline": "The men's perm, explained",
+  "size": 100,
+  "article": "mens-perm-guide",
+  "board": "226235649970704481",
+  "title": "Men's Perm: Types, Short Hair and How Long It Lasts",
+  "description": "The modern men's perm is loose texture on top, not a tight 1980s curl. See which perm type to ask for, how much hair you need and how long a men's perm lasts.",
+  "alt": "Man with curly hair on top and a low taper on the sides"
+ },
+ {
+  "id": "qj-perm-list",
+  "tpl": "qj-list",
+  "photo": "img/barbershop-interior.jpg",
+  "kicker": "Men's perm types",
+  "headline": "5 types of men's perm",
+  "size": 76,
+  "items": [
+   ["Loose or body wave", "Movement and fullness, no obvious curl. The safest first perm."],
+   ["Spiral perm", "Defined, springy curls. Needs medium to long hair."],
+   ["Root perm", "Lift at the scalp only. Grows out fastest."],
+   ["Twist perm", "A rougher, textured curl for a lived-in look."],
+   ["Partial perm", "Top only, with a fade or taper on the sides."]
+  ],
+  "article": "mens-perm-guide",
+  "board": "226235649970704489",
+  "title": "Men's Perm Types: Loose Wave, Spiral, Root, Twist, Partial",
+  "description": "Five types of men's perm at a glance, from a loose body wave to a partial perm with a fade. Save this guide before you ask your stylist for a perm.",
+  "alt": "Barbershop interior with chairs and mirrors"
+ },
+ {
+  "id": "qj-pomade-list",
+  "tpl": "qj-list",
+  "photo": "img/pomade-hands-combed-back.jpg",
+  "kicker": "Best pomade for men",
+  "headline": "Match the pomade to your hair type",
+  "size": 70,
+  "items": [
+   ["Thick or coarse hair", "Medium to strong hold; a clay for textured looks."],
+   ["Fine or thin hair", "Light and matte, in small amounts. Skip heavy shine."],
+   ["Wavy or curly hair", "Define the wave, don't slick it flat."],
+   ["Gray or wiry hair", "Tame flyaways without overdoing the shine."],
+   ["Needs to hold all day", "Use a gel instead of a pomade."]
+  ],
+  "article": "best-pomade-for-men",
+  "board": "226235649970704485",
+  "title": "Best Pomade for Men by Hair Type: Thick, Fine, Curly, Gray",
+  "description": "The best men's pomade depends on your hair, not the label. Match hold and shine to thick, fine, curly or gray hair with this quick pomade guide.",
+  "alt": "Hands working pomade through combed-back hair"
+ },
+ {
+  "id": "qj-girls-list",
+  "tpl": "qj-list",
+  "photo": "img/high-skin-fade-profile.jpg",
+  "pos": "center 35%",
+  "kicker": "Most attractive haircuts",
+  "headline": "What women notice in a man's haircut",
+  "size": 70,
+  "items": [
+   ["It suits his face", "The right version of a proven style beats the trendiest cut."],
+   ["It looks intentional", "A deliberate shape, styled on purpose."],
+   ["It looks clean", "A sharp simple cut beats a great cut grown out shaggy."],
+   ["It still works three weeks later", "Book the next cut before the neckline goes."]
+  ],
+  "article": "what-haircut-do-girls-like",
+  "board": "226235649970704481",
+  "title": "Most Attractive Men's Haircuts: What Women Actually Notice",
+  "description": "It's rarely the trendiest haircut. Women notice whether a men's haircut suits his face, looks intentional and looks clean, so here's what to ask your barber for.",
+  "alt": "Profile of a man with a high skin fade haircut"
+ },
+ {
+  "id": "qj-toupee-list",
+  "tpl": "qj-list",
+  "photo": "img/hair-system-workbench.jpg",
+  "kicker": "Hair systems for men",
+  "headline": "Lace, poly or mono: hair system bases",
+  "size": 66,
+  "items": [
+   ["Lace base", "Breathable, the most natural hairline, but delicate."],
+   ["Skin or poly base", "Looks like scalp, easy to clean and attach, warmer to wear."],
+   ["Mono base", "A sturdier mesh in between the two."],
+   ["Plan the upkeep", "Most are reattached every two to four weeks."]
+  ],
+  "article": "toupee-hair-system-guide",
+  "board": "226235649970704484",
+  "title": "Toupee and Hair System Base Types for Men: Lace vs Poly vs Mono",
+  "description": "How the modern toupee works: lace, poly and mono hair system bases compared, plus how often a hair system is reattached. For hair loss itself, talk to a dermatologist.",
+  "alt": "Hair system on a stylist's workbench"
+ }
+]
