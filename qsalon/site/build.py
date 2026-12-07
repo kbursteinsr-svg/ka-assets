@@ -88,7 +88,7 @@ AMZ_DISCLOSE = "As an Amazon Associate, The Q Salon earns from qualifying purcha
 
 # Journal pages, linked from the footer of every page.
 SEO_LINKS = [
-    ("blog.html", "The Q Journal"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
+    ("blog.html", "The Q Journal"), ("curly-haircuts-for-men.html", "Men's Curly Haircuts"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
     ("what-haircut-do-girls-like.html", "Most Attractive Haircuts for Men"), ("fade-vs-taper-which-is-better.html", "Fade vs Taper"),
     ("3-2-1-rule-mens-haircuts.html", "The 3-2-1 Haircut Rule"), ("haircuts-for-receding-hairline.html", "Haircuts for a Receding Hairline"),
     ("toupee-hair-system-guide.html", "Hair Systems & Toupees"), ("mens-grooming-gift-guide.html", "Grooming Gift Guide 2026"),
@@ -604,6 +604,36 @@ BLOG_POSTS = [
 # Nov 25 2026: articles written for queries the domain already ranks for in Search Console
 # (old URLs brought back as journal articles, plus two new gaps). Newest first.
 NEW_POSTS = [
+    {
+        "path": "curly-haircuts-for-men.html",
+        "title": "Men's Curly Haircuts: The Best Cuts and How to Ask · The Q Journal",
+        "meta": "The best men's curly haircuts by curl type, how to find a curly hair barber, what to say in the chair, when to trim and a wash and style routine that holds.",
+        "crumb": "Men's curly haircuts",
+        "eyebrow": "Haircuts · Curly hair",
+        "h1": "Men's curly haircuts: the cuts that work, and how to ask for them.",
+        "lede": "Curly hair isn't hard to cut well, it's just easy to cut badly. Here's how to pick a cut for your curl, find the right barber and say the right things in the chair.",
+        "date": "2026-12-07",
+        "tags": ["mens curly haircuts", "curly hair barber", "curly haircuts for men", "curly hair fade", "how to style curly hair men", "short curly hair men"],
+        "intro": [
+            "Most bad curly haircuts come from the same mistake: the hair is cut wet and straight, as if it were straight hair, and then it dries, shrinks and springs up shorter and rounder than anyone planned. A good curly cut is built around how your hair looks dry, with the shape decided by the curl, not by the comb.",
+            "So the cut that suits you depends less on trends and more on what your curl does. Below: how to read your curl type, the cuts that work for each, how to find a barber who knows curls, a short script for the chair, and the wash and style routine that keeps the shape between visits.",
+        ],
+        "sections": [
+            ("Start with your curl, not a photo", "Curly hair runs from loose S-shaped waves to springy ringlets to tight coils, and many heads have more than one pattern. Wavy hair lies flatter and can be cut a lot like straight hair with extra texture left in. Curly hair needs more length on top to show the curl and shrinks noticeably when it dries. Coily hair shrinks the most and grows up and out, so the shape is usually sculpted. Density matters as much as pattern: thick curls get wide fast and need weight taken out, while fine curls need length kept in so they don't go flat. Look at your hair dry, with no product, before you choose a cut.", []),
+            ("The cuts that work", "Short sides with a longer top is the easiest place to start: a taper or fade keeps the sides neat while the curls do the work on top, and it suits every curl type. A curly crop goes shorter all over with a slightly longer fringe, which is low effort for loose to medium curls. A curly fringe pushes the length forward over the forehead and works on looser curls. A mid-length layered cut, including the shaggier curly wolf cut, keeps length around the head with layers so it doesn't turn into a triangle. Longer curls need regular shaping and the most product. For tight coils, an even all-over length, a shaped top with faded sides, or a sponge-twisted top are the common routes.", []),
+            ("How to find a curly hair barber", "Not every barber cuts curls often, and it shows. Look at a shop's or barber's recent photos and find cuts on hair like yours, not just clean fades on straight hair. When you book, ask whether they cut curly hair dry or at least check the shape dry before they finish, and how they deal with shrinkage. A barber who asks how you wear your hair day to day, and looks at it before wetting it, is usually a good sign. If you're growing the top out, find one person and stay with them, because each cut builds on the last.", []),
+            ("What to say in the chair", "Turn up with your hair in its normal state, washed and styled the way you wear it, not slicked down or under a hat. Bring two or three photos of cuts on hair with a curl like yours. Then say: how short the sides should go and where the fade or taper should start; how much length to keep on top, in inches of curl when it's dry, not stretched; that you'd rather they take off less than more, because curls shrink; and that you want the weight taken out so it doesn't go wide. Tell them how much styling you're willing to do each morning. Ask them to check the shape dry before you leave.", [12]),
+            ("How often to trim", "Short sides lose their shape first, so keep them on the same schedule as any taper or fade. The top can go longer between cuts, because a few weeks of growth hardly shows once the curl springs up. Book a shaping when the top starts to look wide or triangular, when the ends feel rough or tangle easily, or when the curls stop clumping together. If you're growing it out, ask for a light shape and a tidy around the ears and neck rather than taking length off the top.", []),
+            ("Washing and conditioning curls", "Curls tend to run drier than straight hair, so the routine is mostly about keeping moisture in. The American Academy of Dermatology suggests washing curly hair only when it needs it rather than every day, with a moisturizing shampoo, and conditioning the whole length every time with a thick conditioner. Detangle while the hair is wet and conditioned, with your fingers or a wide-tooth comb, never a brush on dry curls. If you use a lot of gel or pomade, the AAD suggests a clarifying wash now and then. If flaking, itching or a sore scalp doesn't settle, see a dermatologist rather than switching products again.", [7]),
+            ("Styling: set it wet, then leave it alone", "Style while the hair is still wet from the shower, because curls form as they dry. Work a small amount of gel or a light, re-workable pomade through soaking hair, scrunch it up toward the scalp, and don't touch it again until it's fully dry. Air-dry, or use a diffuser on low heat if you're short on time. If a gel leaves the curls stiff, scrunch them gently once dry to break it up. Pat with a soft cotton T-shirt or microfiber towel rather than rubbing with a bath towel, which causes frizz. Heat and strong sun both dry curls out, so a hat helps on long days outside.", [12, 3]),
+            ("If the first cut goes wrong", "Give it a few days and a proper wash and style before you judge it, because a fresh curly cut often looks round or uneven straight out of the chair and settles once the curl is set with product. If it's still lopsided, go back and ask for a fix: most barbers will tidy their own cut. If it's simply too short, the fix is time. Keep the sides tight while the top grows so it looks deliberate rather than overgrown, and take a photo of what went wrong so the next cut avoids it.", []),
+        ],
+        "faq": [
+            ("What haircut is best for curly hair for men?", "Short sides with a longer top suits almost every curl type, because the taper or fade keeps it neat while the curls show on top. Looser curls also suit a curly crop or fringe; thicker curls often look best in a mid-length layered cut with weight taken out."),
+            ("Should curly hair be cut wet or dry?", "Many curly hair specialists cut dry, or at least finish the shape dry, because curls shrink as they dry and a wet cut can end up much shorter than planned. If your barber cuts wet, ask them to take off less and check it dry."),
+            ("How do I stop my curly hair from getting frizzy?", "Wash less often with a moisturizing shampoo, condition every wash, style while the hair is wet, pat it dry rather than rubbing, and don't touch it until it's dry. A light gel or pomade helps the curls clump together and hold."),
+        ],
+    },
     {
         "path": "mens-perm-guide.html",
         "title": "Men's Perm: Types, Short Hair and How Long It Lasts · The Q Journal",

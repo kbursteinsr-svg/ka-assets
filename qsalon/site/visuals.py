@@ -158,6 +158,15 @@ def perm_types_table():
             f'<div class="tbl"><table><thead><tr><th>Type</th><th>What you get</th></tr></thead><tbody>{body}</tbody></table></div>'
             f'<figcaption>An editorial guide, not a rule. Rod size and your hair type change the result.</figcaption></figure>')
 
+def curl_cuts_table():
+    rows = [("Wavy", "Loose S-shaped bends, lies fairly flat", "Textured crop, short sides with a longer top, curly fringe"),
+            ("Curly", "Defined ringlets, shrinks as it dries", "Taper or fade with length on top, mid-length layered cut"),
+            ("Coily", "Tight coils, shrinks the most, grows up and out", "Even all-over length, shaped top with faded sides")]
+    body = "".join(f"<tr><th>{_e(a)}</th><td>{_e(b)}</td><td>{_e(c)}</td></tr>" for a, b, c in rows)
+    return (f'<figure class="chart"><p class="chart-t">Curly haircuts by curl type</p>'
+            f'<div class="tbl"><table><thead><tr><th>Curl</th><th>What it does</th><th>Cuts to start with</th></tr></thead><tbody>{body}</tbody></table></div>'
+            f'<figcaption>An editorial guide, not a rule. Many heads mix patterns, and density matters as much as curl type.</figcaption></figure>')
+
 # ---------- per-article plan ----------
 # hero: photo name; inline: {after_section_number: [html, ...]} (0 = after the intro);
 # sources: outbound references; related: internal articles for the cards and the "read next" callout.
@@ -171,14 +180,20 @@ AAD_RAZOR = ("American Academy of Dermatology: Razor bump remedies", "https://ww
 AAD_RAZOR_PREV = ("American Academy of Dermatology: 6 razor bump prevention tips", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-prevention")
 AAD_SHAVE = ("American Academy of Dermatology: How to shave", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-shave")
 
+AAD_CURLY = ("American Academy of Dermatology: 6 curly hair care tips from dermatologists", "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/curly-hair-care")
+
 PLAN = {
+    "curly-haircuts-for-men.html": dict(hero="soft-wolf-cut-street",
+        inline={1: ["CHART:curl_cuts"], 2: ["PHOTO:curly-hair-low-taper|Short sides, length on top: the easiest curly cut to start with."]},
+        sources=[AAD_CURLY],
+        related=["fade-vs-taper-which-is-better.html", "mens-perm-guide.html", "best-pomade-for-men.html"]),
     "mens-perm-guide.html": dict(hero="curly-hair-low-taper",
         inline={1: ["PHOTO:barbershop-interior|A perm is a chair job: rods, solution, then a neutralizer to set the shape."], 2: ["CHART:perm_types"]},
         sources=[AAD_PERM, WEBMD_PERM, CA_PERM],
-        related=["fade-vs-taper-which-is-better.html", "best-pomade-for-men.html", "what-haircut-should-i-get.html"]),
+        related=["curly-haircuts-for-men.html", "fade-vs-taper-which-is-better.html", "best-pomade-for-men.html"]),
     "best-pomade-for-men.html": dict(hero="pomade-hands-combed-back",
         inline={1: ["CHART:hold_shine"], 3: ["PHOTO:humid-morning-clay|Matte products with real grip outlast high shine on humid days."]},
-        related=["pomade-vs-clay-vs-gel.html", "haircuts-for-receding-hairline.html", "mens-perm-guide.html"]),
+        related=["pomade-vs-clay-vs-gel.html", "curly-haircuts-for-men.html", "mens-perm-guide.html"]),
     "pomade-vs-clay-vs-gel.html": dict(hero="styling-products-counter",
         inline={0: ["CHART:hold_shine"], 2: ["PHOTO:humid-morning-clay|Clay and powder hold up best when the air is wet."]},
         related=["best-pomade-for-men.html", "fade-vs-taper-which-is-better.html", "3-2-1-rule-mens-haircuts.html"]),
@@ -214,7 +229,7 @@ PLAN = {
 DEFAULT_HERO = "grooming-shelf-morning"
 
 CHARTS = {"hold_shine": hold_shine_chart, "trend": trend_chart, "guards": guard_chart,
-          "fades": fade_heights, "faces": face_shapes, "oil_balm": oil_vs_balm_table, "perm_types": perm_types_table}
+          "fades": fade_heights, "faces": face_shapes, "oil_balm": oil_vs_balm_table, "perm_types": perm_types_table, "curl_cuts": curl_cuts_table}
 
 def render_inline(token):
     kind, _, val = token.partition(":")
