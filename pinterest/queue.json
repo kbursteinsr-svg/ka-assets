@@ -291,7 +291,7 @@
   "id": "qj-321-a",
   "account": "qj",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "qj-photo",
   "article": "3-2-1-rule-mens-haircuts",
   "photo": "img/clipper-guards-flat-lay.jpg",
@@ -303,13 +303,15 @@
   "link": "https://www.theqsalonsrq.com/3-2-1-rule-mens-haircuts?utm_source=pinterest&utm_medium=social&utm_campaign=pins",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/b2c8600f-e118-444a-934c-bdbc0d9464ba.jpg",
   "batch": "qj/q_batch2.json",
-  "queued_at": "2026-12-03"
+  "queued_at": "2026-12-03",
+  "posted_at": "2026-12-06",
+  "pin_id": "226235581279465748"
  },
  {
   "id": "qj-humid-a",
   "account": "qj",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "qj-photo",
   "article": "pomade-vs-clay-vs-gel",
   "photo": "img/humid-morning-clay.jpg",
@@ -321,13 +323,15 @@
   "link": "https://www.theqsalonsrq.com/pomade-vs-clay-vs-gel?utm_source=pinterest&utm_medium=social&utm_campaign=pins",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/9f9b8f73-eb5f-4e80-a706-fd07e711bdb1.jpg",
   "batch": "qj/q_batch2.json",
-  "queued_at": "2026-12-03"
+  "queued_at": "2026-12-03",
+  "posted_at": "2026-12-06",
+  "pin_id": "226235581279465751"
  },
  {
   "id": "qj-receding-list",
   "account": "qj",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "qj-list",
   "article": "haircuts-for-receding-hairline",
   "photo": "img/receding-hairline-textured-crop.jpg",
@@ -339,7 +343,9 @@
   "link": "https://www.theqsalonsrq.com/haircuts-for-receding-hairline?utm_source=pinterest&utm_medium=social&utm_campaign=pins",
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/6dedc40d-69c4-4821-9908-0f5719dabdc8.jpg",
   "batch": "qj/q_batch2.json",
-  "queued_at": "2026-12-03"
+  "queued_at": "2026-12-03",
+  "posted_at": "2026-12-06",
+  "pin_id": "226235581279465753"
  },
  {
   "id": "fhf-lumary-xmas",
@@ -477,7 +483,7 @@
   "id": "fhf-lumary-cagedfan",
   "account": "fhf",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "fhf-product",
   "product": "Lumary Smart Outdoor Caged Ceiling Fan with Light Pro",
   "product_url": "https://www.lumarysmart.com/products/smart-outdoor-ceiling-fan-with-light-pro",
@@ -491,13 +497,15 @@
   "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/5ed21e20-8a20-44a0-bc4d-5c4c54f58740.jpg",
   "batch": "fhf/fhf_batch3.json",
   "queued_at": "2026-12-03",
-  "link_checked": "2026-12-03"
+  "link_checked": "2026-12-03",
+  "posted_at": "2026-12-06",
+  "pin_id": "517773288435761870"
  },
  {
   "id": "fhf-rara-brixton-sage",
   "account": "fhf",
   "kind": "image",
-  "status": "queued",
+  "status": "posted",
   "design": "fhf-product",
   "product": "Rara RTA Brixton Sage Green Kitchen Cabinets",
   "product_url": "https://www.rarartacabinets.com/brixton-sage-green-kitchen-cabinets/",
@@ -512,8 +520,8 @@
   "batch": "fhf/fhf_batch4.json",
   "queued_at": "2026-12-03",
   "link_checked": "2026-12-03",
-  "posted_at": null,
-  "pin_id": null
+  "posted_at": "2026-12-06",
+  "pin_id": "517773288435761872"
  },
  {
   "id": "fhf-alorair-mp35",
@@ -725,5 +733,24 @@
   "source": "qsalon/reels/2026-11-28_qj-gift-guide.mp4",
   "created": "2026-12-05",
   "note": "720w crf30, 532 KB, 24s"
+ },
+ {
+  "id": "fhf-sunaofe-atlas",
+  "account": "fhf",
+  "kind": "image",
+  "status": "queued",
+  "posted_at": null,
+  "pin_id": null,
+  "board_id": "517773357099381393",
+  "title": "Ergonomic Mesh Office Chair for a Home Office: Sunaofe Atlas",
+  "description": "#ad An ergonomic mesh desk chair with dynamic lumbar support, an optional adjustable headrest and adjustable armrests for a home office; from $349.99 on sunaofe.com as of Dec 6 2026. I may earn a commission if you buy through this link.",
+  "alt_text": "Sunaofe Atlas grey mesh ergonomic office chair with headrest in a home office",
+  "link": "https://www.awin1.com/cread.php?awinmid=122512&awinaffid=3035783&ued=https%3A%2F%2Fwww.sunaofe.com%2Fproducts%2Fsunaofe-atlas-ergonomic-office-chair-adjustable-headrest-dynamic-lumbar-2d-armrests&clickref=fhf-pin-sunaofe-atlas",
+  "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/8be2b617-f1de-4666-9c60-b4ceb5f71934.jpg",
+  "design": "fhf-product",
+  "product_url": "https://www.sunaofe.com/products/sunaofe-atlas-ergonomic-office-chair-adjustable-headrest-dynamic-lumbar-2d-armrests",
+  "price_seen": "$349.99 on 2026-12-06",
+  "batch": "fhf_batch7",
+  "created": "2026-12-06"
  }
 ]
