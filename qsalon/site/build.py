@@ -1102,4 +1102,11 @@ if __name__ == "__main__":
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
         "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n"
         "/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n")
+    # GUARD (Kris, Dec 10 2026): booking is back on. Every page must carry the Squire booking link and the
+    # stylist photo must be the real one. Do not "fix" this by removing booking; older rules saying
+    # "no Susy/Squire/getsqr" are superseded (see HANDOFF.md, top).
+    for path, *_ in PAGES:
+        html = open(os.path.join("dist", path)).read()
+        assert S.BOOK_URL in html, f"{path}: missing Book your cut link ({S.BOOK_URL}). Booking is required on every page since Dec 10 2026."
+        assert "/assets/susy.jpg" not in html, f"{path}: uses the AI portrait susy.jpg, which is not Susy."
     print("built", len(PAGES), "pages")
