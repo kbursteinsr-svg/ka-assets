@@ -1,16 +1,15 @@
 """Editorial visuals for The Q Journal: photos, charts, diagrams, sources and related-article cards.
 
 Photos are AI photo illustrations generated for the journal (never presented as real people or real results).
-They are hosted on the Netlify project q-journal-media and served on this domain through the
-/assets/editorial/* proxy rule in _redirects (see redirects() in build.py).
+They are hosted on the Cloudflare Pages project q-journal-media and linked directly (absolute URLs).
 
-To add a photo: upload <name>.jpg, <name>.webp, <name>-640.jpg and <name>-640.webp to q-journal-media
+To add a photo: upload <name>.jpg, <name>.webp, <name>-640.jpg and <name>-640.webp to the q-journal-media Pages project
 under editorial/, then reference <name> here. Charts and diagrams are inline SVG built below.
 """
 from html import escape as _e
 
-MEDIA_ORIGIN = "https://q-journal-media.netlify.app"
-ED = "/assets/editorial"
+MEDIA_ORIGIN = "https://q-journal-media.pages.dev"   # Cloudflare Pages (Netlify host retired Dec 2026)
+ED = MEDIA_ORIGIN + "/editorial"   # absolute: Cloudflare Pages cannot proxy external hosts through _redirects
 PHOTO_CREDIT = "Photo illustration: The Q Journal"
 
 # ---------- photos ----------

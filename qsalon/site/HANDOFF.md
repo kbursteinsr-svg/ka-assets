@@ -1,4 +1,16 @@
-# The Q Journal: current state (updated 2026-11-17)
+# The Q Salon for Men + The Q Journal: current state (updated 2026-12-10)
+
+**Dec 10 2026: booking is back on the website (Kris's request).** The site is now the salon's home plus The Q Journal.
+- New `salon.py` holds every salon fact and block: BOOK_URL (Squire https://getsqr.co/susy-r-6), phone, hours (Mon-Fri 8:30-2:30), services, the stylist band, the article booking strip, HairSalon schema and CSS.
+- Salon page: `/mens-haircut-sarasota` (title "Men's Haircut Sarasota, FL · The Q Salon for Men"), first in nav ("The Salon"). Search Console showed "men's haircut sarasota fl" at ~300 impressions/quarter, position ~2, with 0 clicks while it redirected to an article.
+- "Book your cut" brass button in the header and mobile menu, in the home hero, in the stylist band (home, about, salon page), in a strip at the end of every article and the journal index, and in the footer. Clicks fire GA event `book_click` (calls fire `call_click`).
+- Stylist photo: `dist/assets/salon/susy-shampoo-bowl*.{jpg,webp}` (warm-graded copy of ka-assets main qsalon/reels/src/susy_shampoo_main.jpg). The old AI portrait `susy.jpg` is NOT Susy: never use it.
+- Street address stays OFF the site (hidden on Google and Facebook too). City only in schema.
+- `/book` and `/booking` 302 to Squire. Old local/service URLs 301 to `/mens-haircut-sarasota`; topic URLs still go to the closest article.
+- Editorial photos are now linked directly from https://q-journal-media.pages.dev/editorial (the old Netlify media host is gone, and Cloudflare Pages cannot proxy external hosts, so every article photo was broken until Dec 10).
+- Articles: the article body keeps the journal byline and editorial rules (no prices, ratings, health claims). The booking strip is added by the template, so weekly article runs don't need to add booking themselves, and must not remove it.
+
+# The Q Journal: earlier state (2026-11-17, partly superseded above)
 
 **theqsalonsrq.com is now The Q Journal, a men's grooming journal.** The salon-site sections below are historical reference only.
 
@@ -12,7 +24,7 @@
   - Check the article at 390px and 1280px (Playwright in the Higgsfield sandbox): hero shows, charts readable, related cards have images.
 - Pages (originally 6): `/` (latest articles), `/blog` (journal index, primary nav item), `/grooming-guide`, `/mens-grooming-gift-guide`, `/shop` (editorial product picks), `/about` (about the journal). Plus `/feed.xml` (RSS) and `/llms.txt`.
 - Byline: every article is published as **The Q Journal**. No personal names, bios, portraits or personal photos.
-- No appointment, booking or gift-card links, widgets or schema anywhere, and no copy inviting readers to book or visit for a service. Do not add a closure notice.
+- (Superseded Dec 10 2026: booking is back; see top.) Articles themselves still don't sell appointments in their body copy.
 - Keep the Amazon disclosure text exactly as it is (`AMZ_DISCLOSE` in build.py).
 - Former service and area pages are retired with **301** redirects to the closest article (`RETIRED` / `LEGACY_REDIRECTS` in build.py), and `/book` goes to `/blog`. To bring them back, restore the earlier build.py and dist/ from git, or roll back to the previous production deploy in Netlify.
 - Share image: `dist/assets/the-q-journal-mens-grooming-share.jpg` (made by make_assets.py; `/assets/*` is cached as immutable, so use a new filename when changing an image).

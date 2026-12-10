@@ -9,6 +9,7 @@ Former service and area pages are retired with 302 redirects (see RETIRED), so t
 can be brought back by restoring the previous build.py from git."""
 import datetime, json, os, re
 import visuals as V
+import salon as S
 
 SITE = {
     "name": "The Q Journal",
@@ -58,7 +59,7 @@ PRODUCTS = [
 ]
 
 # Footer links
-NAV = [("blog.html", "Journal"), ("grooming-guide.html", "Grooming Guide"), ("mens-grooming-gift-guide.html", "Gift Guide"),
+NAV = [("mens-haircut-sarasota.html", "The Salon"), ("blog.html", "Journal"), ("grooming-guide.html", "Grooming Guide"), ("mens-grooming-gift-guide.html", "Gift Guide"),
        ("shop.html", "Product Picks"), ("about.html", "About")]
 
 # Editorial product picks, loaded from qsalon/shop/products.json.
@@ -88,7 +89,7 @@ AMZ_DISCLOSE = "As an Amazon Associate, The Q Salon earns from qualifying purcha
 
 # Journal pages, linked from the footer of every page.
 SEO_LINKS = [
-    ("blog.html", "The Q Journal"), ("curly-haircuts-for-men.html", "Men's Curly Haircuts"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
+    ("mens-haircut-sarasota.html", "Men's Haircuts in Sarasota"), ("blog.html", "The Q Journal"), ("curly-haircuts-for-men.html", "Men's Curly Haircuts"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
     ("what-haircut-do-girls-like.html", "Most Attractive Haircuts for Men"), ("fade-vs-taper-which-is-better.html", "Fade vs Taper"),
     ("3-2-1-rule-mens-haircuts.html", "The 3-2-1 Haircut Rule"), ("haircuts-for-receding-hairline.html", "Haircuts for a Receding Hairline"),
     ("toupee-hair-system-guide.html", "Hair Systems & Toupees"), ("mens-grooming-gift-guide.html", "Grooming Gift Guide 2026"),
@@ -97,14 +98,14 @@ SEO_LINKS = [
 ]
 
 # Former salon service and area pages -> closest journal article (301 since Nov 25 2026; the journal direction is settled).
+# Former salon service and area pages. Since Dec 10 2026 (booking back on) local/salon-intent URLs 301 to the salon page.
 RETIRED = {
-    "mens-hair-salon-sarasota": "/what-haircut-should-i-get", "barber-sarasota": "/what-haircut-should-i-get",
-    "mens-haircut-sarasota": "/what-haircut-should-i-get", "executive-haircut-sarasota": "/what-haircut-do-girls-like",
-    "skin-fade-sarasota": "/fade-vs-taper-which-is-better", "mens-hair-color-sarasota": "/grooming-guide",
-    "mens-facial-sarasota": "/grooming-guide", "kids-haircut-sarasota": "/what-haircut-should-i-get",
-    "mens-grooming-sarasota": "/grooming-guide", "mens-haircut-lido-key": "/what-haircut-should-i-get",
-    "mens-haircut-lakewood-ranch": "/what-haircut-should-i-get", "mens-haircut-siesta-key": "/what-haircut-should-i-get",
-    "mens-haircut-longboat-key": "/what-haircut-should-i-get",
+    "mens-hair-salon-sarasota": "/mens-haircut-sarasota", "barber-sarasota": "/mens-haircut-sarasota",
+    "executive-haircut-sarasota": "/mens-haircut-sarasota", "skin-fade-sarasota": "/mens-haircut-sarasota",
+    "mens-hair-color-sarasota": "/mens-haircut-sarasota", "mens-facial-sarasota": "/mens-haircut-sarasota",
+    "kids-haircut-sarasota": "/mens-haircut-sarasota", "mens-grooming-sarasota": "/mens-haircut-sarasota",
+    "mens-haircut-lido-key": "/mens-haircut-sarasota", "mens-haircut-lakewood-ranch": "/mens-haircut-sarasota",
+    "mens-haircut-siesta-key": "/mens-haircut-sarasota", "mens-haircut-longboat-key": "/mens-haircut-sarasota",
 }
 
 def url(path):
@@ -206,7 +207,7 @@ body.menu-open{overflow:hidden}
 .hero2 .stats{margin-top:28px;padding-top:22px;gap:20px 32px;flex-wrap:nowrap}
 .hero2 .stats b{font-size:1.45rem;margin-bottom:6px}.hero2 .stats span{font-size:.62rem;letter-spacing:.1em;white-space:nowrap}
 .hero2 h1{font-size:clamp(2.6rem,4.9vw,4.4rem)}
-.hero2 .lede{margin-top:20px}.hero2 .acts{margin-top:26px}
+.hero2 .lede{margin-top:20px}.hero-salon{margin-top:16px;font:500 .7rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.hero2 .acts{margin-top:26px}
 @media(max-width:1180px){.hero2 .stats{flex-wrap:wrap}}
 @keyframes h2zoom{from{transform:scale(1.08)}to{transform:none}}
 @keyframes tagin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -294,7 +295,7 @@ def head(title, desc, path, crumb, og_type="website"):
     if path in V.PLAN:
         og_img, og_w, og_h, og_alt = f"{V.ED}/{V.hero_name(path)}.jpg", 1024, 683, V.PHOTOS[V.hero_name(path)]
     else:
-        og_img, og_w, og_h, og_alt = IMG_SHARE, 1200, 630, "The Q Journal, a men's grooming journal"
+        og_img, og_w, og_h, og_alt = B["site"] + IMG_SHARE, 1200, 630, "The Q Journal, a men's grooming journal"
     return f"""<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
@@ -308,23 +309,23 @@ def head(title, desc, path, crumb, og_type="website"):
 <meta property="og:site_name" content="{B['name']}"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:type" content="{og_type}"><meta property="og:url" content="{canon}">
-<meta property="og:image" content="{B['site']}{og_img}"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}">
+<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}">
 <meta property="og:image:alt" content="{esc(og_alt)}">
 {art_meta}
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{B['site']}{og_img}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og_img}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary">
 {preload}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://q-journal-media.pages.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">{schema(path, title, desc, crumb)}</script>
-<style>{CSS}{V.CSS}</style>"""
+<style>{CSS}{V.CSS}{S.CSS}</style>"""
 
 def esc(t):
     return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 ARR = '<span class="arr" aria-hidden="true">→</span>'
 
 # Main navigation: the journal comes first.
-MAIN_NAV = [("blog.html", "Journal"), ("grooming-guide.html", "Grooming Guide"), ("mens-grooming-gift-guide.html", "Gift Guide"),
+MAIN_NAV = [("mens-haircut-sarasota.html", "The Salon"), ("blog.html", "Journal"), ("grooming-guide.html", "Grooming Guide"), ("mens-grooming-gift-guide.html", "Gift Guide"),
             ("shop.html", "Product Picks"), ("about.html", "About")]
 
 NAV_JS = """<script>(()=>{const bg=document.querySelector('.burger'),m=document.getElementById('mnav'),
@@ -338,12 +339,14 @@ def header(active):
     desk = "".join(f'<a class="nav-a" href="{p}"{ac(p)}>{l}</a>' for p, l in MAIN_NAV)
     mob = "".join(f'<a class="m-top" href="{p}"{ac(p)}>{l}</a>' for p, l in MAIN_NAV)
     return f"""<header class="top"><div class="wrap top-in">
-<a class="brand" href="index.html" aria-label="The Q Journal home"><span class="mono" aria-hidden="true">Q</span><span class="brand-t">The Q Journal<small>Men's grooming</small></span></a>
+<a class="brand" href="index.html" aria-label="The Q Salon for Men home"><span class="mono" aria-hidden="true">Q</span><span class="brand-t">The Q Salon for Men<small>Sarasota · The Q Journal</small></span></a>
 <nav class="nav" aria-label="Main">{desk}</nav>
+{S.book_btn("Book your cut", "btn btn-brass btn-sm-b book-top", "header")}
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
 <div class="mnav" id="mnav" hidden><div class="wrap">
 <a class="m-top" href="index.html"{ac("index.html")}>Home</a>{mob}
+<div class="m-book">{S.book_btn("Book your cut", "btn btn-brass", "menu")}</div>
 </div></div></header>
 {NAV_JS}"""
 
@@ -389,6 +392,8 @@ def journal_cta(text="Practical grooming advice, seasonal guides and product pic
 
 def footer():
     return f"""<footer class="foot"><div class="wrap">
+<div class="foot-salon"><p><b>The Q Salon for Men</b><br>Downtown Sarasota · {S.HOURS} · <a href="tel:{S.TEL}">{S.PHONE}</a></p>
+{S.book_btn("Book your cut", "btn btn-brass", "footer")}</div>
 <div class="foot-links"><p class="foot-brand">{B['name']}</p><p style="margin-top:6px">{B['tagline']}: haircuts, beards, skin, styling and product picks.</p>
 <nav aria-label="Journal" style="margin-top:18px">{"".join(f'<a href="{h}">{t}</a>' for h, t in SEO_LINKS)}</nav></div>
 <div class="foot-in"><div><p>© 2026 {B['name']}</p>
@@ -432,7 +437,9 @@ def clean_links(html):
 CLICK_TRACKING = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
 var h=a.href||'',t=(a.textContent||'').replace(/\\s+/g,' ').trim().slice(0,80),ev=null,
 p={link_text:t,link_url:h,link_location:a.closest('header')?'header':a.closest('footer')?'footer':'body',page_path:location.pathname};
-if(h.indexOf('mailto:')===0)ev='email_click';
+if(a.hasAttribute('data-book')||h.indexOf('getsqr.co')>-1||h.indexOf('getsquire.com')>-1){ev='book_click';p.link_location=a.getAttribute('data-book')||p.link_location;}
+else if(h.indexOf('tel:')===0)ev='call_click';
+else if(h.indexOf('mailto:')===0)ev='email_click';
 else if(/\\/(blog|grooming-guide|mens-grooming-gift-guide)$/.test(h))ev='article_click';
 if(ev)(window.gtag||function(){(window.dataLayer=window.dataLayer||[]).push(arguments);})('event',ev,p);},true);</script>"""
 
@@ -456,11 +463,13 @@ LEGACY_REDIRECTS = {
 def redirects():
     """Legacy URLs (301) resolved through RETIRED, retired pages and /book (302, reversible)."""
     def final(dst): return RETIRED.get(dst.lstrip("/"), dst)
-    lines = [f"/assets/editorial/* {V.MEDIA_ORIGIN}/editorial/:splat 200"]
-    lines += [f"{src} {final(dst)} 301" for src, dst in LEGACY_REDIRECTS.items()]
+    lines = [f"/assets/editorial/* {V.ED}/:splat 301"]   # old image URLs -> media host
+    local = re.compile(r"sarasota|venice|siesta|lido|lakewood|longboat|barber|salon|services|team|contact|spa|shave")
+    lines += [f"{src} {'/mens-haircut-sarasota' if local.search(src) else final(dst)} 301" for src, dst in LEGACY_REDIRECTS.items()]
     for slug, dst in RETIRED.items():
         lines += [f"/{slug} {dst} 301", f"/{slug}.html {dst} 301"]
-    lines.append("/book /blog 301")
+    lines.append(f"/book {S.BOOK_URL} 302")
+    lines.append(f"/booking {S.BOOK_URL} 302")
     return "\n".join(lines) + "\n"
 
 def page(path, title, desc, body, crumb="", og_type="website"):
@@ -499,7 +508,7 @@ GUIDE_TITLE = "The grooming guide: eight habits worth keeping"
 GUIDE_META = "Practical men's grooming tips from The Q Journal: fades, styling products, gray blending, razor bumps and beard care in Florida humidity."
 
 guide_article = {"@context": "https://schema.org", "@type": "Article", "headline": GUIDE_TITLE, "description": GUIDE_META,
-                 "dateModified": TODAY, "mainEntityOfPage": url("grooming-guide.html"), "image": B["site"] + f"{V.ED}/{V.hero_name('grooming-guide.html')}.jpg",
+                 "dateModified": TODAY, "mainEntityOfPage": url("grooming-guide.html"), "image": f"{V.ED}/{V.hero_name('grooming-guide.html')}.jpg",
                  "author": author(), "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"}
 GUIDE_RELATED = "<!--GUIDE_RELATED-->"
 guide = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Grooming guide</p><h1>Eight grooming habits worth keeping.</h1>
@@ -910,7 +919,7 @@ def blog_post(p):
     article = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"], "description": p["meta"],
                "keywords": ", ".join(p.get("tags", [])), "wordCount": words, "articleSection": p["eyebrow"].split(" · ")[0],
                "datePublished": p["date"], "dateModified": TODAY, "mainEntityOfPage": url(p["path"]),
-               "image": {"@type": "ImageObject", "url": B["site"] + f"{V.ED}/{V.hero_name(p['path'])}.jpg", "width": 1024, "height": 683},
+               "image": {"@type": "ImageObject", "url": f"{V.ED}/{V.hero_name(p['path'])}.jpg", "width": 1024, "height": 683},
                "author": author(), "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"}
     related = "".join(f'<a href="{h}">{t}</a>' for h, t in SEO_LINKS if h != p["path"])
     return f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">{esc(p['eyebrow'])}</p><h1>{esc(p['h1'])}</h1>
@@ -929,6 +938,7 @@ def blog_post(p):
 </div></div></section>
 {faq_schema(p['faq'])}
 <script type="application/ld+json">{json.dumps(article, ensure_ascii=False)}</script>
+{S.book_strip("article")}
 {journal_cta()}"""
 
 blog_index = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">The Q Journal</p><h1>Notes on men's grooming.</h1>
@@ -938,6 +948,7 @@ blog_index = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow"
 <div class="sec-head"><div><p class="eyebrow">All articles</p><h2>Latest from the journal.</h2></div><p>New guides are added through the year.</p></div>
 {post_cards(ARTICLES)}
 </div></section>
+{S.book_strip("journal")}
 {shop_section()}"""
 
 # ---------- Home ----------
@@ -952,10 +963,12 @@ home = f"""
 <div class="h2-copy"><div class="h2-inner">
 <h1><span class="eyebrow h1-eyebrow">The Q Journal · Men's grooming</span><span class="l"><span>Grooming,</span></span><span class="l"><span>written down</span></span><span class="l"><span><em>properly.</em></span></span></h1>
 <p class="lede">Practical advice on haircuts, beards, skin and styling, plus product picks that earn their place on the shelf.</p>
-<div class="acts"><a class="btn" href="{ARTICLES[0]['path']}">Read the latest guide {ARR}</a><a class="btn btn-line" href="blog.html">Browse the journal</a></div>
+<div class="acts">{S.book_btn("Book your cut", "btn btn-brass", "home-hero")}<a class="btn btn-line" href="{ARTICLES[0]['path']}">Read the latest guide</a></div>
+<p class="hero-salon">The Q Salon for Men · Downtown Sarasota · Mon to Fri by appointment</p>
 </div></div>
 </section>
 {ticker()}
+{S.stylist_band()}
 <section class="sec" id="latest"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Latest articles</p><h2>From the journal.</h2></div>
 <p>Seasonal guides and practical grooming advice for men.</p></div>
@@ -977,6 +990,13 @@ home = f"""
 <div class="prose"><p>The Q Journal covers the parts of men's grooming that actually make a difference day to day: how a cut grows out, which product suits which hair, and what Florida sun and humidity do to hair, beards and skin.</p>
 <p><a class="link" href="about.html">More about The Q Journal</a></p></div></div></section>
 """
+
+# ---------- The salon ----------
+SALON_BODY = (S.salon_page_body(esc, ARR)
+    + f'<section class="sec stone"><div class="wrap"><h2>Questions</h2><div class="faq">'
+    + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in S.SALON_FAQ)
+    + '</div></div></section>' + faq_schema(S.SALON_FAQ)
+    + f'<script type="application/ld+json">{json.dumps(S.salon_schema(B["site"], ORG_ID), ensure_ascii=False)}</script>')
 
 # ---------- Product picks ----------
 shop = f"""
@@ -1009,10 +1029,12 @@ about = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Abou
 <p><strong>Affiliate links, disclosed.</strong> {AMZ_DISCLOSE} Product links are marked and open Amazon, where current prices and availability are shown.</p>
 <p><strong>Corrections and suggestions.</strong> Spotted something out of date, or want a topic covered? Write to <a class="link" href="mailto:{B['email']}">{B['email']}</a>.</p>
 </div></div></section>
+{S.stylist_band(eyebrow="The salon behind the journal")}
 {journal_cta()}"""
 
 PAGES = [  # (path, <title>, meta description, body, breadcrumb label, og:type)
-    ("index.html", "The Q Journal: Men's Haircuts, Beard Care & Grooming Product Picks", "Men's grooming, explained: which haircut suits your face, fade vs taper, pomade vs clay, beard care and the products worth buying. Practical guides from The Q Journal.", home, "", "website"),
+    ("index.html", "The Q Salon for Men, Sarasota · Men's Haircuts & The Q Journal", "The Q Salon for Men: private one-chair men's salon in downtown Sarasota. Book your cut with master stylist Susy, plus haircut, beard and grooming guides.", home, "", "website"),
+    (S.SALON_PATH, "Men's Haircut Sarasota, FL · The Q Salon for Men", "Men's haircuts in downtown Sarasota: cuts, skin fades, gray blending, facials and kids' cuts by master stylist Susy. Mon-Fri by appointment. Book your cut.", SALON_BODY, "The Salon", "website"),
     ("blog.html", "Men's Grooming Articles & Haircut Guides · The Q Journal", "Every guide from The Q Journal: men's haircuts by face shape, fades and tapers, hair products, beard care, thinning hair and seasonal gift guides.", blog_index, "Journal", "website"),
     ("grooming-guide.html", "Men's Grooming Tips: 8 Habits Worth Keeping · The Q Journal", GUIDE_META, guide.replace(GUIDE_RELATED, related_cards(V.PLAN["grooming-guide.html"]["related"])), "Grooming guide", "article"),
     ("shop.html", "Best Men's Grooming Products: Pomade, Beard Oil & More · The Q Journal", "The Q Journal's picks for the best men's grooming products: pomade, clay, styling powder, beard oil and balm, scalp care, SPF moisturizer, fragrance and trimmers.", shop, "Product picks", "website"),
@@ -1038,6 +1060,7 @@ def llms_txt():
 - Byline: {BYLINE}
 - Website: {B['site']}/
 - Journal index: {B['site']}/blog
+- Salon: The Q Salon for Men, a private one-chair men's hair salon in downtown Sarasota, FL ({B['site']}/mens-haircut-sarasota). Stylist: Susy. Hours: Mon-Fri 8:30 AM-2:30 PM by appointment. Book: {S.BOOK_URL} · Phone: {S.PHONE}
 - RSS: {B['site']}/feed.xml
 - Editorial contact: {B['email']}
 - Product picks: {len(AFFILIATE)} grooming products linked to Amazon. Disclosure: "{AMZ_DISCLOSE}"
