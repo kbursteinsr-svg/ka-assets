@@ -56,7 +56,7 @@ def stylist_band(h_tag="h2", eyebrow="The Q Salon for Men · Downtown Sarasota",
 def book_strip(where="article"):
     """Compact booking strip for articles and journal pages."""
     return f"""<aside class="book-strip" aria-label="Book a haircut"><div class="wrap book-in">
-{photo(cls="bs-ph", sizes="96px")}
+<picture class="bs-ph"><source type="image/webp" srcset="/assets/salon/susy-face.webp"><img src="/assets/salon/susy-face.jpg" alt="Susy, master stylist at The Q Salon for Men" width="96" height="96" loading="lazy" decoding="async"></picture>
 <div><p class="eyebrow">In Sarasota?</p><p class="bs-h">Skip the guesswork. Let Susy cut it.</p>
 <p class="bs-p">The Q Salon for Men, downtown Sarasota. Mon to Fri, 8:30 to 2:30, by appointment.</p></div>
 <div class="bs-acts">{book_btn(where=where)}<a class="link" href="{SALON_PATH}">About the salon</a></div>
@@ -120,7 +120,7 @@ CSS = r"""
 .salon-fig figcaption{margin-top:12px;font:500 .7rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
 .salon-copy h2,.salon-copy h1{color:#fff}.salon-copy h2 em,.salon-copy h1 em{color:var(--brass-l);font-style:normal}
 .salon-copy .lede{margin-top:18px;color:#e9e3d8}
-.salon-facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.salon-facts,.prose .salon-facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}.prose .salon-facts{margin-top:0}
 .salon-facts li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line-d)}
 .salon-facts li:last-child{border-bottom:1px solid var(--line-d)}
 .salon-facts b{font:500 .72rem/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
@@ -130,10 +130,18 @@ CSS = r"""
 .salon-note{margin-top:14px;font-size:.85rem;color:var(--muted-d)}
 .book-strip{background:var(--stone-2);border-block:1px solid var(--line)}
 .book-in{display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;padding-block:26px}
-.bs-ph img{display:block;width:96px;height:96px;object-fit:cover;object-position:62% 22%;border-radius:50%;border:2px solid var(--brass)}
+.bs-ph img{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--brass)}
 .bs-h{font:400 1.35rem/1.2 var(--display);color:var(--navy);margin-top:4px}.bs-p{color:var(--muted);font-size:.92rem;margin-top:4px}
 .bs-acts{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 @media(max-width:760px){.book-in{grid-template-columns:72px 1fr}.bs-ph img{width:72px;height:72px}.bs-acts{grid-column:1/-1}}
+.book-bar{display:none}
+@media(max-width:900px){.book-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,32,46,.96);backdrop-filter:blur(8px);border-top:1px solid var(--brass)}
+.book-bar span{color:#fff;font:400 1rem/1.2 var(--display)}.book-bar small{display:block;font:500 .62rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
+body{padding-bottom:72px}body.menu-open .book-bar{display:none}}
 .foot-salon{padding-block:26px;border-bottom:1px solid var(--line-d);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .foot-salon p{color:#e9e3d8}.foot-salon b{color:#fff;font:400 1.15rem var(--display)}
 """
+
+def mobile_bar():
+    return (f'<div class="book-bar" role="region" aria-label="Book a haircut"><span>The Q Salon for Men<small>Mon to Fri · Sarasota</small></span>'
+            f'{book_btn("Book your cut", "btn btn-brass btn-sm-b", "sticky-bar")}</div>')

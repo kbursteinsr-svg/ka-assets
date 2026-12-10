@@ -197,7 +197,7 @@ body.menu-open{overflow:hidden}
 .salon-fig figcaption{margin-top:12px;font:500 .7rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
 .salon-copy h2,.salon-copy h1{color:#fff}.salon-copy h2 em,.salon-copy h1 em{color:var(--brass-l);font-style:normal}
 .salon-copy .lede{margin-top:18px;color:#e9e3d8}
-.salon-facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.salon-facts,.prose .salon-facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}.prose .salon-facts{margin-top:0}
 .salon-facts li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line-d)}
 .salon-facts li:last-child{border-bottom:1px solid var(--line-d)}
 .salon-facts b{font:500 .72rem/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
@@ -207,10 +207,14 @@ body.menu-open{overflow:hidden}
 .salon-note{margin-top:14px;font-size:.85rem;color:var(--muted-d)}
 .book-strip{background:var(--stone-2);border-block:1px solid var(--line)}
 .book-in{display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;padding-block:26px}
-.bs-ph img{display:block;width:96px;height:96px;object-fit:cover;object-position:62% 22%;border-radius:50%;border:2px solid var(--brass)}
+.bs-ph img{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--brass)}
 .bs-h{font:400 1.35rem/1.2 var(--display);color:var(--navy);margin-top:4px}.bs-p{color:var(--muted);font-size:.92rem;margin-top:4px}
 .bs-acts{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 @media(max-width:760px){.book-in{grid-template-columns:72px 1fr}.bs-ph img{width:72px;height:72px}.bs-acts{grid-column:1/-1}}
+.book-bar{display:none}
+@media(max-width:900px){.book-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,32,46,.96);backdrop-filter:blur(8px);border-top:1px solid var(--brass)}
+.book-bar span{color:#fff;font:400 1rem/1.2 var(--display)}.book-bar small{display:block;font:500 .62rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
+body{padding-bottom:72px}body.menu-open .book-bar{display:none}}
 .foot-salon{padding-block:26px;border-bottom:1px solid var(--line-d);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .foot-salon p{color:#e9e3d8}.foot-salon b{color:#fff;font:400 1.15rem var(--display)}
 </style>
@@ -265,7 +269,7 @@ matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)tog(f
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I shave my head if I have a receding hairline?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. A short buzz or crew cut often looks better than a full shave, but a clean shave suits men with a well-shaped head and a confident style."}}, {"@type": "Question", "name": "Do fades work for balding men?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A low or mid fade with a short textured top makes the top look fuller by contrast and draws attention away from the temples."}}, {"@type": "Question", "name": "Does long hair hide a receding hairline?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Longer hair separates and shows the scalp, and swept-over styles draw attention to the hairline."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The best haircuts for a receding hairline, and what to avoid.", "description": "The best men's haircuts for a receding hairline: the buzz cut, crew cut, textured crop and short fade, plus the styles that make thinning more obvious and the products that help.", "keywords": "haircuts for receding hairline, receding hairline haircut, buzz cut receding hairline, fade for balding men, thinning hair men", "wordCount": 287, "articleSection": "Haircuts", "datePublished": "2026-11-25", "dateModified": "2026-12-10", "mainEntityOfPage": "https://www.theqsalonsrq.com/haircuts-for-receding-hairline", "image": {"@type": "ImageObject", "url": "https://q-journal-media.pages.dev/editorial/receding-hairline-textured-crop.jpg", "width": 1024, "height": 683}, "author": {"@type": "Organization", "@id": "https://www.theqsalonsrq.com/#journal", "name": "The Q Journal", "url": "https://www.theqsalonsrq.com/"}, "publisher": {"@id": "https://www.theqsalonsrq.com/#journal"}, "inLanguage": "en-US"}</script>
 <aside class="book-strip" aria-label="Book a haircut"><div class="wrap book-in">
-<picture class="bs-ph"><source type="image/webp" srcset="/assets/salon/susy-shampoo-bowl-640.webp 640w, /assets/salon/susy-shampoo-bowl.webp 1000w" sizes="96px"><img src="/assets/salon/susy-shampoo-bowl.jpg" srcset="/assets/salon/susy-shampoo-bowl-640.jpg 640w, /assets/salon/susy-shampoo-bowl.jpg 1000w" sizes="96px" alt="Susy, master stylist at The Q Salon for Men, shampooing a client at the black wash bowl in downtown Sarasota" width="1000" height="1162" loading="lazy" decoding="async"></picture>
+<picture class="bs-ph"><source type="image/webp" srcset="/assets/salon/susy-face.webp"><img src="/assets/salon/susy-face.jpg" alt="Susy, master stylist at The Q Salon for Men" width="96" height="96" loading="lazy" decoding="async"></picture>
 <div><p class="eyebrow">In Sarasota?</p><p class="bs-h">Skip the guesswork. Let Susy cut it.</p>
 <p class="bs-p">The Q Salon for Men, downtown Sarasota. Mon to Fri, 8:30 to 2:30, by appointment.</p></div>
 <div class="bs-acts"><a class="btn btn-brass" href="https://getsqr.co/susy-r-6" target="_blank" rel="noopener" data-book="article">Book your cut <span class="arr" aria-hidden="true">→</span></a><a class="link" href="/mens-haircut-sarasota">About the salon</a></div>
@@ -280,6 +284,7 @@ matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)tog(f
 <div class="foot-in"><div><p>© 2026 The Q Journal</p>
 <p class="contact"><a href="mailto:info@theqsalonsrq.com">Editorial: info@theqsalonsrq.com</a><a href="/feed.xml">RSS feed</a><a href="/llms.txt">Journal summary (plain text)</a></p></div>
 <nav aria-label="Footer"><a href="/mens-haircut-sarasota">The Salon</a><a href="/blog">Journal</a><a href="/grooming-guide">Grooming Guide</a><a href="/mens-grooming-gift-guide">Gift Guide</a><a href="/shop">Product Picks</a><a href="/about">About</a></nav></div></div></footer>
+<div class="book-bar" role="region" aria-label="Book a haircut"><span>The Q Salon for Men<small>Mon to Fri · Sarasota</small></span><a class="btn btn-brass btn-sm-b" href="https://getsqr.co/susy-r-6" target="_blank" rel="noopener" data-book="sticky-bar">Book your cut <span class="arr" aria-hidden="true">→</span></a></div>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
 var h=a.href||'',t=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80),ev=null,
 p={link_text:t,link_url:h,link_location:a.closest('header')?'header':a.closest('footer')?'footer':'body',page_path:location.pathname};

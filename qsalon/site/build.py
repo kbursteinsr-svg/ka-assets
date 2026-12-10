@@ -482,6 +482,7 @@ def page(path, title, desc, body, crumb="", og_type="website"):
 {header(path)}
 <main id="main">{body}</main>
 {footer()}
+{S.mobile_bar()}
 {CLICK_TRACKING}
 </body></html>""")
 
@@ -961,7 +962,7 @@ home = f"""
 <span class="h2-issue">The Q Journal · Issue 2026</span>
 </div></figure>
 <div class="h2-copy"><div class="h2-inner">
-<h1><span class="eyebrow h1-eyebrow">The Q Journal · Men's grooming</span><span class="l"><span>Grooming,</span></span><span class="l"><span>written down</span></span><span class="l"><span><em>properly.</em></span></span></h1>
+<h1><span class="eyebrow h1-eyebrow">The Q Salon for Men · Sarasota</span><span class="l"><span>Grooming,</span></span><span class="l"><span>written down</span></span><span class="l"><span><em>properly.</em></span></span></h1>
 <p class="lede">Practical advice on haircuts, beards, skin and styling, plus product picks that earn their place on the shelf.</p>
 <div class="acts">{S.book_btn("Book your cut", "btn btn-brass", "home-hero")}<a class="btn btn-line" href="{ARTICLES[0]['path']}">Read the latest guide</a></div>
 <p class="hero-salon">The Q Salon for Men · Downtown Sarasota · Mon to Fri by appointment</p>
