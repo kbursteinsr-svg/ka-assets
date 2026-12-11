@@ -1,0 +1,92 @@
+[
+ {
+  "id": "qj-fade-a",
+  "tpl": "qj-photo",
+  "photo": "img/high-skin-fade-profile.jpg",
+  "pos": "center 30%",
+  "kicker": "Fade vs taper",
+  "headline": "Clean or sharp? Pick your fade",
+  "size": 96,
+  "article": "fade-vs-taper-which-is-better",
+  "board": "226235649970704483",
+  "title": "Fade vs Taper Haircut: Which One to Ask Your Barber For",
+  "description": "A taper keeps it subtle at the neckline and ears, while a fade blends down to skin for sharp contrast. Not sure which men's haircut to ask for? Try a low taper fade.",
+  "alt": "Profile of a man with a high skin fade haircut"
+ },
+ {
+  "id": "qj-fade-list",
+  "tpl": "qj-list",
+  "photo": "img/low-taper-barber-chair.jpg",
+  "kicker": "Fade vs taper cheat sheet",
+  "headline": "Upkeep, height, what to ask",
+  "size": 76,
+  "items": [
+   ["Taper", "Shortens only the neckline and around the ears. Can go four weeks between cuts."],
+   ["Fade", "Blends down to very short or skin. Needs a touch-up every two to three weeks."],
+   ["Low fade", "Stays just above the ear and neckline. The most versatile."],
+   ["Mid fade", "Starts around the temple. Suits most textured tops."],
+   ["Not sure?", "Ask for a low taper fade, the in-between."]
+  ],
+  "article": "fade-vs-taper-which-is-better",
+  "board": "226235649970704489",
+  "title": "Fade vs Taper Cheat Sheet: Upkeep, Fade Heights, What to Ask For",
+  "description": "How often a taper and a fade need a touch-up, where a low and mid fade start, and the safe in-between haircut to ask for. Save this fade vs taper guide for your next barber visit.",
+  "alt": "Man in a barber chair with a low taper haircut"
+ },
+ {
+  "id": "qj-pomade-a",
+  "tpl": "qj-photo",
+  "photo": "img/pomade-hands-combed-back.jpg",
+  "pos": "center",
+  "kicker": "Best pomade for men",
+  "headline": "Pick pomade by your hair, not the label",
+  "size": 88,
+  "article": "best-pomade-for-men",
+  "board": "226235649970704485",
+  "title": "Best Pomade for Men: Match the Hold and Shine to Your Hair",
+  "description": "Oil-based pomade stays slick and re-workable, while water-based pomade sets firmer and rinses out with one shampoo. Match hold and shine to your hair type to find the best pomade for men.",
+  "alt": "Man working pomade through combed-back hair with his hands"
+ },
+ {
+  "id": "qj-beard-a",
+  "tpl": "qj-photo",
+  "photo": "img/beard-combing-closeup.jpg",
+  "pos": "center",
+  "kicker": "Beard oil vs beard balm",
+  "headline": "Oil first, balm on top",
+  "size": 104,
+  "article": "beard-oil-vs-beard-balm",
+  "board": "226235649970704487",
+  "title": "Beard Oil vs Beard Balm: Which One Your Beard Length Needs",
+  "description": "Short beard or stubble, beard oil is enough. For a medium to full beard, use oil first and beard balm on top, and go lighter on both in hot, humid weather.",
+  "alt": "Close-up of a man combing his beard"
+ },
+ {
+  "id": "qj-receding-a",
+  "tpl": "qj-photo",
+  "photo": "img/receding-hairline-textured-crop.jpg",
+  "pos": "center 35%",
+  "kicker": "Receding hairline",
+  "headline": "Go shorter, not longer",
+  "size": 104,
+  "article": "haircuts-for-receding-hairline",
+  "board": "226235649970704484",
+  "title": "Haircuts for a Receding Hairline: Why Shorter Works Better",
+  "description": "Growing the top long to cover a receding hairline usually makes it more obvious, while a buzz cut, crew cut or textured crop reads as a style choice. For hair loss itself, talk to a dermatologist.",
+  "alt": "Man with a short textured crop haircut and a receding hairline"
+ },
+ {
+  "id": "qj-faceshape-a",
+  "tpl": "qj-photo",
+  "photo": "img/textured-crop-rooftop.jpg",
+  "pos": "center 30%",
+  "kicker": "What haircut should I get?",
+  "headline": "Start with your face shape",
+  "size": 100,
+  "article": "what-haircut-should-i-get",
+  "board": "226235649970704481",
+  "title": "What Haircut Should I Get? Men's Haircuts by Face Shape",
+  "description": "The right men's haircut balances your face: height on top for a round face, less height for a long one. Find your face shape, then take the checklist to your barber.",
+  "alt": "Man with a textured crop haircut on a city rooftop"
+ }
+]
