@@ -500,7 +500,7 @@ GUIDE = [
     ("How to tell when your fade needs a refresh", "Run your hand up the side of your head. If you can feel a clear line where short meets long, the blend has grown out. For most men that's around day 14 to 21. A taper grows out more slowly: see <a class=\"link\" href=\"fade-vs-taper-which-is-better.html\">fade vs taper</a>."),
     ("The two-minute styling routine", "Towel-dry until damp, work a pea-sized amount of product between your palms until it disappears, then apply back to front. Finish with fingers, not a comb, for natural texture."),
     ("Pomade, clay or cream?", "Pomade gives shine and slick control. Clay gives matte texture and strong hold for thicker hair. Cream gives light, natural hold for finer hair. If you're not sure, ask whoever cuts your hair what they finished it with, or read <a class=\"link\" href=\"pomade-vs-clay-vs-gel.html\">pomade vs clay vs gel</a>."),
-    ("Why gray blending beats box dye", "Box dye covers everything in one flat shade and grows out with a hard line. Blending keeps some gray, so regrowth is soft and the result looks like your own hair. See <a class=\"link\" href=\"mens-haircut-sarasota.html\">men's haircuts and gray blending in Sarasota</a>."),
+    ("Why gray blending beats box dye", "Box dye covers everything in one flat shade and grows out with a hard line. Blending keeps some gray, so regrowth is soft and the result looks like your own hair. See <a class=\"link\" href=\"gray-blending-sarasota.html\">gray blending in Sarasota</a>."),
     ("Protect your color from the Florida sun", "Use a color-safe shampoo, rinse with cool water, and wear a hat on the boat or beach. UV and chlorine are what turn blended color brassy."),
     ("Stop razor bumps", "Exfoliate twice a week, shave with the grain after a warm shower, and finish with a fragrance-free moisturizer. Give irritated areas a few days off the razor before shaving them again."),
     ("Beard care in humidity", "Wash your beard two or three times a week, not daily, and use a few drops of beard oil on damp hair to stop frizz and itch."),
@@ -1001,6 +1001,13 @@ SALON_BODY = (S.salon_page_body(esc, ARR)
     + '</div></div></section>' + faq_schema(S.SALON_FAQ)
     + f'<script type="application/ld+json">{json.dumps(S.salon_schema(B["site"], ORG_ID), ensure_ascii=False)}</script>')
 
+# ---------- Gray blending ----------
+GRAY_BODY = (S.gray_page_body(esc, ARR)
+    + f'<section class="sec stone"><div class="wrap"><h2>Questions</h2><div class="faq">'
+    + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in S.GRAY_FAQ)
+    + '</div></div></section>' + faq_schema(S.GRAY_FAQ)
+    + f'<script type="application/ld+json">{json.dumps(S.gray_schema(B["site"], ORG_ID), ensure_ascii=False)}</script>')
+
 # ---------- Product picks ----------
 shop = f"""
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Product picks</p><h1>Grooming products worth the shelf space.</h1>
@@ -1039,6 +1046,7 @@ about = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Abou
 PAGES = [  # (path, <title>, meta description, body, breadcrumb label, og:type)
     ("index.html", "The Q Salon for Men, Sarasota · Men's Haircuts & The Q Journal", "The Q Salon for Men: private one-chair men's salon in downtown Sarasota. Book your cut with master stylist Susy, plus haircut, beard and grooming guides.", home, "", "website"),
     (S.SALON_PATH, "Men's Haircut Sarasota, FL · The Q Salon for Men", "Men's haircuts in downtown Sarasota: cuts, skin fades, gray blending, facials and kids' cuts by master stylist Susy. Mon-Fri by appointment. Book your cut.", SALON_BODY, "The Salon", "website"),
+    (S.GRAY_PATH, "Gray Blending for Men in Sarasota, FL · The Q Salon for Men", "Gray blending for men in downtown Sarasota: Natural Look Color softens gray so it looks like your own hair, not dyed. Private one-chair salon, master stylist Susy, Mon-Fri by appointment.", GRAY_BODY, "Gray Blending", "website"),
     ("blog.html", "Men's Grooming Articles & Haircut Guides · The Q Journal", "Every guide from The Q Journal: men's haircuts by face shape, fades and tapers, hair products, beard care, thinning hair and seasonal gift guides.", blog_index, "Journal", "website"),
     ("grooming-guide.html", "Men's Grooming Tips: 8 Habits Worth Keeping · The Q Journal", GUIDE_META, guide.replace(GUIDE_RELATED, related_cards(V.PLAN["grooming-guide.html"]["related"])), "Grooming guide", "article"),
     ("shop.html", "Best Men's Grooming Products: Pomade, Beard Oil & More · The Q Journal", "The Q Journal's picks for the best men's grooming products: pomade, clay, styling powder, beard oil and balm, scalp care, SPF moisturizer, fragrance and trimmers.", shop, "Product picks", "website"),
