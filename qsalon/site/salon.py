@@ -63,7 +63,10 @@ def book_strip(where="article"):
 </div></aside>"""
 
 def salon_page_body(esc, arr):
-    svc = "".join(f'<li><b>{_e(n)}</b><span>{_e(d)}</span></li>' for n, d in SERVICES)
+    svc = "".join(
+        f'<li><b><a class="link" href="gray-blending-sarasota.html">{_e(n)}</a></b><span>{_e(d)}</span></li>'
+        if n == "Gray blending" else f'<li><b>{_e(n)}</b><span>{_e(d)}</span></li>'
+        for n, d in SERVICES)
     areas = ", ".join(AREAS[:-1]) + " and " + AREAS[-1]
     return f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">The Q Salon for Men · Sarasota, FL</p>
 <h1>Men's haircuts in Sarasota, by appointment.</h1>
@@ -145,3 +148,58 @@ body{padding-bottom:72px}body.menu-open .book-bar{display:none}}
 def mobile_bar():
     return (f'<div class="book-bar" role="region" aria-label="Book a haircut"><span>The Q Salon for Men<small>Mon to Fri · Sarasota</small></span>'
             f'{book_btn("Book your cut", "btn btn-brass btn-sm-b", "sticky-bar")}</div>')
+
+# ---------- Gray blending service page ----------
+GRAY_PATH = "gray-blending-sarasota.html"
+
+def gray_page_body(esc, arr):
+    areas = ", ".join(AREAS[:-1]) + " and " + AREAS[-1]
+    return f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">The Q Salon for Men · Sarasota, FL</p>
+<h1>Gray blending for men in Sarasota.</h1>
+<p class="lede">Gray blending softens gray instead of covering it all, so your hair still looks like your own hair. Susy does it one client at a time in a private, one-chair salon in downtown Sarasota, by appointment.</p>
+<div class="acts">{book_btn(where="gray-hero")}<a class="btn btn-line" href="tel:{TEL}" data-call="gray-hero">Call {PHONE}</a></div>
+<p class="muted" style="margin-top:12px">Current prices and open times show on the booking page.</p></div></section>
+{stylist_band(eyebrow="Meet your stylist")}
+<section class="sec" id="what-it-is"><div class="wrap split"><div><p class="eyebrow">Gray blending</p><h2>Less gray. Still you.</h2></div>
+<div class="prose">
+<p><strong>What it is.</strong> Gray blending (Natural Look Color) takes the edge off gray hair rather than painting over every strand. Some gray stays, which is the point: the result reads as your natural color on a good day, not as dyed hair.</p>
+<p><strong>Why not box dye?</strong> Box dye covers everything in one flat shade and grows out with a hard line at the roots. Blending keeps some gray in the mix, so regrowth is soft and there is no obvious line to chase. Our <a class="link" href="grooming-guide.html">grooming guide</a> covers the same ground, plus protecting color from the Florida sun.</p>
+<p><strong>Who it suits.</strong> Men who are graying at the temples or through the top and want to look a few years fresher without anyone asking what they did. If you are also working around a <a class="link" href="haircuts-for-receding-hairline.html">receding hairline</a>, say so when you book and Susy will shape the cut to match.</p>
+</div></div></section>
+<section class="sec stone" id="appointment"><div class="wrap split"><div><p class="eyebrow">The appointment</p><h2>How it works.</h2>
+<div class="acts">{book_btn(cls="btn", where="gray-how")}</div></div>
+<div class="prose">
+<p><strong>Book the service.</strong> Choose gray blending on Squire, where you pick your time and see the current price. Pair it with a <a class="link" href="{SALON_PATH}">men's haircut in Sarasota</a> so the cut and the color grow out together.</p>
+<p><strong>One chair, one stylist.</strong> Every appointment is private and with Susy, from the consultation to the shampoo at the bowl to the final line-up. Tell her about any color you have used before, and about any scalp sensitivity, so she can plan around it.</p>
+<p><strong>Keeping it up.</strong> Because some gray stays, blending grows out gradually instead of leaving a root line. Most men refresh it alongside a regular cut; how often depends on how fast your hair grows and how much gray you want to keep. Color-safe shampoo and a hat in strong sun help it stay natural in Florida weather.</p>
+</div></div></section>
+<section class="sec" id="good-to-know"><div class="wrap split"><div><p class="eyebrow">Good to know</p><h2>Before you book.</h2></div>
+<div class="prose">
+<p><strong>Hours.</strong> {HOURS}. Closed Saturday and Sunday.</p>
+<p><strong>Where.</strong> Downtown Sarasota. Your booking confirmation has the full address and parking details.</p>
+<p><strong>Who we see.</strong> Men from {areas}.</p>
+<p><strong>Questions.</strong> Call or text {PHONE}. If Susy is with a client, leave your name and number and the salon will call you back.</p>
+<p><strong>Not sure blending is right for you?</strong> Read <a class="link" href="what-haircut-should-i-get.html">what haircut should I get</a> first, or book a cut and ask Susy in the chair.</p>
+</div></div></section>
+{book_strip("gray-blending")}"""
+
+GRAY_FAQ = [
+    ("What is gray blending for men?", "Gray blending softens gray hair instead of covering it completely. Some gray stays, so the result looks like your own natural color rather than dyed hair, and it grows out without a hard root line."),
+    ("How is gray blending different from box dye?", "Box dye covers everything in one flat shade and grows out with an obvious line. Blending keeps some gray in the mix, so regrowth is soft and the change is gradual."),
+    ("Will gray blending look dyed?", "It is designed not to. The goal is less gray, not no gray, so the finish still looks like your hair. Tell Susy how much gray you want to keep and she will work to that."),
+    ("How often do I need gray blending refreshed?", "Because it grows out gradually, most men refresh it alongside a regular haircut. How often depends on how fast your hair grows and how much gray you want to keep."),
+    ("How do I book gray blending in Sarasota?", "Book online through Squire at getsqr.co/susy-r-6, where you choose your service and time and see current prices. The Q Salon for Men is a private one-chair salon in downtown Sarasota, open Monday to Friday, 8:30 AM to 2:30 PM, by appointment. You can also call or text (941) 340-2389."),
+]
+
+def gray_schema(site, org_id):
+    """HairSalon node (same @id as the salon page) plus the gray blending Service it offers. No price: Squire shows current prices."""
+    salon = salon_schema(site, org_id)
+    salon.pop("@context", None)
+    return {"@context": "https://schema.org", "@graph": [salon,
+            {"@type": "Service", "@id": site + "/gray-blending-sarasota#service",
+             "name": "Gray blending for men", "serviceType": "Gray blending (Natural Look Color)",
+             "description": "Gray blending for men in downtown Sarasota: Natural Look Color softens gray so it looks like your own hair, not dyed. Private one-chair salon, by appointment with master stylist Susy.",
+             "url": site + "/gray-blending-sarasota",
+             "provider": {"@id": site + "/#salon"},
+             "areaServed": [{"@type": "City", "name": a} for a in AREAS if a != "Downtown Sarasota"],
+             "potentialAction": {"@type": "ReserveAction", "target": BOOK_URL, "name": "Book your cut"}}]}
