@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Builds The Q Journal, the men's grooming journal at theqsalonsrq.com.
 Edit SITE / ARTICLES / products below, then run: python3 build.py
-Outputs full HTML pages in ./dist (for Netlify).
+Outputs full HTML pages in ./dist (Cloudflare Pages qjournal, branch qsalon-live).
 
-Editorial rules: articles carry "The Q Journal" byline. No appointment, booking or
-gift-card links, and no copy inviting readers to visit for a service.
+Editorial rules: articles carry "The Q Journal" byline. Every page must carry
+booking (Squire link, hours Mon-Fri 8:30 AM-2:30 PM by appointment, no street
+address published); the build guard at the end asserts the Squire link.
 Former service and area pages are retired with 302 redirects (see RETIRED), so they
 can be brought back by restoring the previous build.py from git."""
 import datetime, json, os, re
@@ -499,7 +500,7 @@ GUIDE = [
     ("How to tell when your fade needs a refresh", "Run your hand up the side of your head. If you can feel a clear line where short meets long, the blend has grown out. For most men that's around day 14 to 21. A taper grows out more slowly: see <a class=\"link\" href=\"fade-vs-taper-which-is-better.html\">fade vs taper</a>."),
     ("The two-minute styling routine", "Towel-dry until damp, work a pea-sized amount of product between your palms until it disappears, then apply back to front. Finish with fingers, not a comb, for natural texture."),
     ("Pomade, clay or cream?", "Pomade gives shine and slick control. Clay gives matte texture and strong hold for thicker hair. Cream gives light, natural hold for finer hair. If you're not sure, ask whoever cuts your hair what they finished it with, or read <a class=\"link\" href=\"pomade-vs-clay-vs-gel.html\">pomade vs clay vs gel</a>."),
-    ("Why gray blending beats box dye", "Box dye covers everything in one flat shade and grows out with a hard line. Blending keeps some gray, so regrowth is soft and the result looks like your own hair."),
+    ("Why gray blending beats box dye", "Box dye covers everything in one flat shade and grows out with a hard line. Blending keeps some gray, so regrowth is soft and the result looks like your own hair. See <a class=\"link\" href=\"mens-haircut-sarasota.html\">men's haircuts and gray blending in Sarasota</a>."),
     ("Protect your color from the Florida sun", "Use a color-safe shampoo, rinse with cool water, and wear a hat on the boat or beach. UV and chlorine are what turn blended color brassy."),
     ("Stop razor bumps", "Exfoliate twice a week, shave with the grain after a warm shower, and finish with a fragrance-free moisturizer. Give irritated areas a few days off the razor before shaving them again."),
     ("Beard care in humidity", "Wash your beard two or three times a week, not daily, and use a few drops of beard oil on damp hair to stop frizz and itch."),
@@ -523,6 +524,7 @@ guide = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Groo
 {GUIDE_RELATED}
 <h2>More from the journal</h2><div class="related">{"".join(f'<a href="{h}">{t}</a>' for h, t in SEO_LINKS if h != "grooming-guide.html")}</div></div></div></section>
 <script type="application/ld+json">{json.dumps(guide_article, ensure_ascii=False)}</script>
+{S.book_strip("guide")}
 {shop_section("Keep it sharp", "Products for the morning routine.")}
 {journal_cta()}"""
 
@@ -1002,7 +1004,7 @@ SALON_BODY = (S.salon_page_body(esc, ARR)
 # ---------- Product picks ----------
 shop = f"""
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Product picks</p><h1>Grooming products worth the shelf space.</h1>
-<p class="lede">Styling, beard, hair-care, skin, fragrance and grooming tools picked by The Q Journal.</p>
+<p class="lede">Styling, beard, hair-care, skin, fragrance and grooming tools picked by The Q Journal, the journal of <a class="link" href="mens-haircut-sarasota.html">men's haircuts and gray blending in Sarasota</a>.</p>
 <div class="acts"><a class="btn" href="#picks">See the picks {ARR}</a><a class="btn btn-line" href="mens-grooming-gift-guide.html">Read the gift guide</a></div></div></section>
 {shop_section("Shop by need", "Start with what you need.")}
 <section class="sec" id="picks"><div class="wrap">
@@ -1011,6 +1013,7 @@ shop = f"""
 <p class="disclose muted">{AMZ_DISCLOSE} Links open Amazon, where current prices and availability are shown.</p>
 {affiliate_grid()}
 </div></section>
+{S.book_strip("shop")}
 {journal_cta("Not sure which product suits you? The grooming guide and gift guide explain what each one does.")}
 """
 
@@ -1051,9 +1054,9 @@ AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Searc
 def llms_txt():
     pages = "\n".join(f"- [{label or 'Home'}]({url(p)}): {d}" for p, _, d, _, label, _ in PAGES)
     arts = "\n".join(f"- [{a['title']}]({url(a['path'])})" + (f" (published {a['date']})" if a["date"] else "") for a in ARTICLES)
-    return f"""# {B['name']}
+    return f"""# The Q Salon for Men and {B['name']}
 
-> {B['tagline']} at {B['site']}/: practical advice on haircuts, beards, skin and styling, seasonal guides, and editorial product picks. Articles are published under the "{BYLINE}" byline.
+> The Q Salon for Men is a private one-chair men's hair salon in downtown Sarasota, FL. Stylist: Susy. Hours: Mon-Fri 8:30 AM-2:30 PM by appointment. Book: {S.BOOK_URL} · Phone: {S.PHONE}. {B['name']} is its grooming journal at {B['site']}/: practical advice on haircuts, beards, skin and styling, seasonal guides, and editorial product picks, published under the "{BYLINE}" byline.
 
 ## Key facts
 - Name: {B['name']}
