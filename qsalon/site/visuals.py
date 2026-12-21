@@ -166,6 +166,16 @@ def curl_cuts_table():
             f'<div class="tbl"><table><thead><tr><th>Curl</th><th>What it does</th><th>Cuts to start with</th></tr></thead><tbody>{body}</tbody></table></div>'
             f'<figcaption>An editorial guide, not a rule. Many heads mix patterns, and density matters as much as curl type.</figcaption></figure>')
 
+def beard_lines_table():
+    rows = [("Neckline", "About two fingers above the Adam's apple, curving back to behind the earlobes", "Set it lower first; too high reads as a chin strap"),
+            ("Cheek line", "Natural line, or sideburn top to the corner of the mouth", "Keep it higher than you think; only clear the strays"),
+            ("Mustache", "Along the top edge of the lip", "Comb it down, trim a little, smile and check"),
+            ("Sideburns", "Blended into the haircut", "A guard or two shorter than the beard if the sides are faded")]
+    body = "".join(f"<tr><th>{_e(a)}</th><td>{_e(b)}</td><td>{_e(c)}</td></tr>" for a, b, c in rows)
+    return (f'<figure class="chart"><p class="chart-t">Where the beard lines go</p>'
+            f'<div class="tbl"><table><thead><tr><th>Line</th><th>Where</th><th>Watch for</th></tr></thead><tbody>{body}</tbody></table></div>'
+            f'<figcaption>An editorial guide, not a rule. Face shape and how your beard grows change where the lines look best.</figcaption></figure>')
+
 # ---------- per-article plan ----------
 # hero: photo name; inline: {after_section_number: [html, ...]} (0 = after the intro);
 # sources: outbound references; related: internal articles for the cards and the "read next" callout.
@@ -179,9 +189,15 @@ AAD_RAZOR = ("American Academy of Dermatology: Razor bump remedies", "https://ww
 AAD_RAZOR_PREV = ("American Academy of Dermatology: 6 razor bump prevention tips", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-prevention")
 AAD_SHAVE = ("American Academy of Dermatology: How to shave", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-shave")
 
+AAD_BEARD = ("American Academy of Dermatology: A dermatologist's top tips for a healthy beard", "https://www.aad.org/public/everyday-care/skin-care-secrets/face/healthy-beard")
+AAD_BEARD_DIY = ("American Academy of Dermatology: DIY treatment for 5 common beard problems", "https://www.aad.org/public/everyday-care/skin-care-secrets/face/diy-treatment-common-beard-problems")
 AAD_CURLY = ("American Academy of Dermatology: 6 curly hair care tips from dermatologists", "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/curly-hair-care")
 
 PLAN = {
+    "how-to-trim-beard.html": dict(hero="beard-fade-profile",
+        inline={4: ["CHART:beard_lines"], 8: ["PHOTO:beard-combing-closeup|Oil from the roots out, then comb it through to set the new shape."]},
+        sources=[AAD_BEARD, AAD_BEARD_DIY],
+        related=["beard-oil-vs-beard-balm.html", "fade-vs-taper-which-is-better.html", "grooming-guide.html"]),
     "curly-haircuts-for-men.html": dict(hero="soft-wolf-cut-street",
         inline={1: ["CHART:curl_cuts"], 2: ["PHOTO:curly-hair-low-taper|Short sides, length on top: the easiest curly cut to start with."]},
         sources=[AAD_CURLY],
@@ -218,17 +234,17 @@ PLAN = {
     "beard-oil-vs-beard-balm.html": dict(hero="beard-oil-and-balm",
         inline={2: ["CHART:oil_balm"], 3: ["PHOTO:beard-combing-closeup|Oil first, then balm, then a comb to set the shape."]},
         sources=[AAD_RAZOR],
-        related=["mens-grooming-gift-guide.html", "grooming-guide.html", "fade-vs-taper-which-is-better.html"]),
+        related=["how-to-trim-beard.html", "mens-grooming-gift-guide.html", "fade-vs-taper-which-is-better.html"]),
     "mens-grooming-gift-guide.html": dict(hero="grooming-gifts-wrapped",
         inline={2: ["PHOTO:styling-products-counter|Pomade for shine, clay for texture, powder for lift."]},
         related=["beard-oil-vs-beard-balm.html", "best-pomade-for-men.html", "pomade-vs-clay-vs-gel.html"]),
     "grooming-guide.html": dict(hero="grooming-shelf-morning", sources=[AAD_RAZOR_PREV, AAD_SHAVE],
-        related=["beard-oil-vs-beard-balm.html", "pomade-vs-clay-vs-gel.html", "fade-vs-taper-which-is-better.html"]),
+        related=["how-to-trim-beard.html", "beard-oil-vs-beard-balm.html", "pomade-vs-clay-vs-gel.html"]),
 }
 DEFAULT_HERO = "grooming-shelf-morning"
 
 CHARTS = {"hold_shine": hold_shine_chart, "trend": trend_chart, "guards": guard_chart,
-          "fades": fade_heights, "faces": face_shapes, "oil_balm": oil_vs_balm_table, "perm_types": perm_types_table, "curl_cuts": curl_cuts_table}
+          "fades": fade_heights, "faces": face_shapes, "oil_balm": oil_vs_balm_table, "perm_types": perm_types_table, "curl_cuts": curl_cuts_table, "beard_lines": beard_lines_table}
 
 def render_inline(token):
     kind, _, val = token.partition(":")

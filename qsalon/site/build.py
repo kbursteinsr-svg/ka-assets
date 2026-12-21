@@ -90,7 +90,7 @@ AMZ_DISCLOSE = "As an Amazon Associate, The Q Salon earns from qualifying purcha
 
 # Journal pages, linked from the footer of every page.
 SEO_LINKS = [
-    ("mens-haircut-sarasota.html", "Men's Haircuts in Sarasota"), ("blog.html", "The Q Journal"), ("curly-haircuts-for-men.html", "Men's Curly Haircuts"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
+    ("mens-haircut-sarasota.html", "Men's Haircuts in Sarasota"), ("blog.html", "The Q Journal"), ("how-to-trim-beard.html", "How to Trim Your Beard"), ("curly-haircuts-for-men.html", "Men's Curly Haircuts"), ("mens-perm-guide.html", "Men's Perm Guide"), ("best-pomade-for-men.html", "Best Pomade for Men"), ("what-haircut-should-i-get.html", "What Haircut Should I Get?"),
     ("what-haircut-do-girls-like.html", "Most Attractive Haircuts for Men"), ("fade-vs-taper-which-is-better.html", "Fade vs Taper"),
     ("3-2-1-rule-mens-haircuts.html", "The 3-2-1 Haircut Rule"), ("haircuts-for-receding-hairline.html", "Haircuts for a Receding Hairline"),
     ("toupee-hair-system-guide.html", "Hair Systems & Toupees"), ("mens-grooming-gift-guide.html", "Grooming Gift Guide 2026"),
@@ -616,6 +616,37 @@ BLOG_POSTS = [
 # Nov 25 2026: articles written for queries the domain already ranks for in Search Console
 # (old URLs brought back as journal articles, plus two new gaps). Newest first.
 NEW_POSTS = [
+    {
+        "path": "how-to-trim-beard.html",
+        "title": "How to Trim Your Beard and Shape Stubble at Home · The Q Journal",
+        "meta": "How to trim your beard at home: the tools, where to set the neckline and cheek line, how to shape stubble, tidy the mustache and fix a trim that went wrong.",
+        "crumb": "How to trim your beard",
+        "eyebrow": "Beards · How to",
+        "h1": "How to trim your beard and shape stubble at home.",
+        "lede": "A good home trim is mostly about two lines and a lot of patience. Here's where the lines go, which guard to start with and how to stop before it goes too far.",
+        "date": "2026-12-21",
+        "tags": ["how to trim beard", "how to shape stubble", "beard neckline", "beard cheek line", "how to trim a beard at home", "stubble trimming"],
+        "intro": [
+            "Most beards that look messy aren't too long. They have no edges. The neckline drifts down the throat, the cheeks go fuzzy, and the whole thing reads as overgrown even when the length is fine. Fix the lines and keep the length even, and a beard looks deliberate at almost any length.",
+            "The other rule is that you can always take more off and you can never put it back. Every step below starts longer and higher than you think you need, then works down in small passes. Here's the kit, the order to work in, where the neckline and cheek line go, how to keep stubble even, and what to do if a pass goes wrong.",
+        ],
+        "sections": [
+            ("What you need", "An electric beard trimmer with a set of guard combs does almost all of the work: guards for length, and the bare blade for the edges. Add a fine-tooth comb, small sharp scissors for the mustache and stray hairs, and a mirror with good light, ideally a second hand mirror for the neck and sides. A razor is optional, for a sharper line under the neckline and above the cheeks. Lay a towel in the sink, or trim over the open bin, because the cleanup is the part nobody plans for.", []),
+            ("Prep: wash, dry and comb it out", "Start with a clean beard and no oil or balm in it, because product clumps the hair and hides uneven spots. Wash it, towel it dry, then comb it in the direction it grows so it sits the way you'll wear it. Trimming a soaking wet beard is the most common way to take too much: wet hair hangs longer than it sits when dry. If your skin is dry or itchy under the beard, deal with that first rather than trimming over it; a gentle cleanser and moisturizer help, and a dermatologist is the right call if it doesn't settle.", []),
+            ("Take the length down, longest guard first", "Choose a guard longer than the length you want and run it over the whole beard, against the direction of growth on the cheeks and jaw. If nothing comes off, go down one size and repeat. Stop at the first guard that cuts, and check both sides in the mirror before going any shorter. Move slowly, keep the guard flat against the skin, and do the same number of passes on each side. For a fuller look, you can leave the chin one guard longer than the cheeks so the beard tapers toward the sideburns.", []),
+            ("Set the neckline", "The neckline does more for a beard than anything else. Tilt your head back, put two fingers above your Adam's apple, and the top of those fingers is roughly where the line goes. From there, picture a gentle curve running back under the jaw to just behind each earlobe. Take off everything below that line with the bare trimmer, working from the center outward, and keep the curve soft rather than a tight U. Set it too high, up on the jaw, and the beard looks like a chin strap from the side; when in doubt, leave it lower.", []),
+            ("Set the cheek line, or leave it natural", "On the cheeks the rule flips: keep the line higher than you think. Many beards look best with the natural cheek line left alone and only the strays above it removed. If yours is patchy or fuzzy there, imagine a line from the top of the sideburn to the corner of your mouth, follow its natural curve, and take off only what sits clearly above it. Lay the flat edge of a comb along the line as a guide. A cheek line cut too low makes the face look wider and takes weeks to grow back.", []),
+            ("Mustache and sideburns", "Comb the mustache straight down and trim along the top edge of the lip with small scissors or the bare trimmer, following the curve of the mouth, a little at a time. Smile and check again, because the lip moves. Blend the sideburns into the haircut: if your sides are faded or tapered, take the sideburns down a guard or two shorter than the beard so the two meet without a step. Check both sideburns end at the same height.", []),
+            ("Shaping stubble", "Stubble is the easiest beard to keep and the easiest to let slip. Pick one short guard you like and run the whole face with it every few days, so it never gets long enough to look like a beard that's been left. Keep the edges even sharper than on a full beard, because there's no length to hide a soft neckline: clear the neck below the line, tidy the cheek strays and keep the mustache off the lip. If stubble gives you ingrown hairs, the American Academy of Dermatology suggests a gentle exfoliating scrub once or twice a week and moisturizing right after; if bumps keep coming back, talk to a dermatologist.", []),
+            ("After the trim: oil, then balm", "Rinse off the loose hairs, pat the beard dry and work in a few drops of beard oil from the roots out, then comb it through. Oil keeps the hair soft and the skin underneath from feeling tight after a trim. On a medium or full beard, a small amount of balm afterward holds the new shape and tames flyaways. Use less than you think and add more if needed, so the beard doesn't look greasy.", [10, 5, 11]),
+            ("How often to trim, and fixing mistakes", "Edges grow out first, so most men tidy the neckline and cheeks once or twice a week and take length down every week or two. Give a fresh trim a day before you judge it, because a beard settles once it's been washed and slept on. If one side is shorter, take the other side down to match rather than chasing it back and forth. If the neckline went too high or a patch is too short, the only real fix is time: trim the rest a little shorter so it blends, and leave the problem area alone while it grows back.", [4]),
+        ],
+        "faq": [
+            ("Where should my beard neckline be?", "Roughly two finger widths above your Adam's apple, curving back under the jaw to just behind each earlobe. Everything below that line comes off. If you're unsure, set it lower first; you can always raise it later."),
+            ("Should I trim my beard wet or dry?", "Dry, after washing and combing it out. Wet hair hangs longer than it sits when dry, so trimming it wet is an easy way to take off more than you meant to."),
+            ("How do I keep stubble looking even?", "Pick one short guard and run it over the whole face every few days, then keep the neckline and cheek edges clean. Stubble looks sharp when the length is even and the edges are tidy."),
+        ],
+    },
     {
         "path": "curly-haircuts-for-men.html",
         "title": "Men's Curly Haircuts: The Best Cuts and How to Ask · The Q Journal",
