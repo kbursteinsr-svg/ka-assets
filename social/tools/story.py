@@ -1,4 +1,7 @@
 # KB story maker: photo or carousel -> 1080x1920 story video with music. usage: story.py jobs.json outdir musicdir
+# jobs.json: [{"name":"st_<row ids joined by _>","brand":"<page name without (Instagram)>","m":["<image url>",...],"ad":true|false}]
+# musicdir holds synth.mp3, disco.mp3, warm.mp3 (instrumental, 15 s or longer). Then host the mp4 and add " story=<mp4 url>" to the
+# row's program field in the posting queue. The poster skips the story when that is missing.
 import cv2,numpy as np,json,sys,os,subprocess,math,urllib.request,hashlib,glob
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS=1080,1920,30
