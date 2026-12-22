@@ -21,7 +21,7 @@ def slide(im):
     b=cv2.GaussianBlur(b,(0,0),17); b=cv2.resize(b,None,fx=4,fy=4,interpolation=cv2.INTER_LINEAR)
     y0=(b.shape[0]-int(H*1.1))//2; x0=(b.shape[1]-int(W*1.1))//2
     b=b[max(0,y0):max(0,y0)+int(H*1.1),max(0,x0):max(0,x0)+int(W*1.1)]
-    b=cv2.convertScaleAbs(b,alpha=.46,beta=6)
+    b=cv2.convertScaleAbs(b,alpha=.58,beta=10)
     k=min(BW/w,BH/h); cw,ch=int(w*k),int(h*k)
     c=cv2.resize(im,(cw,ch),interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC)
     # full-canvas card layer with rounded corners + soft shadow
@@ -50,7 +50,7 @@ def overlay(n,cur,ad,bot,album):
     a=np.array(im); al=a[...,3]; rgb=cv2.cvtColor(a,cv2.COLOR_RGBA2BGR); al3=cv2.merge([al]*3)
     return cv2.multiply(rgb,al3,scale=1/255),255-al3
 def sweep_layer():
-    g=np.zeros((H,W*2),np.uint8); xx,yy=np.meshgrid(np.arange(W*2),np.arange(H)); d=np.abs((xx-W)+(yy-H/2)*.35); return np.clip(60*np.exp(-(d/70)**2),0,255).astype(np.uint8)
+    g=np.zeros((H,W*2),np.uint8); xx,yy=np.meshgrid(np.arange(W*2),np.arange(H)); d=np.abs((xx-W)+(yy-H/2)*.35); return np.clip(24*np.exp(-(d/46)**2),0,255).astype(np.uint8)
 SW=sweep_layer()
 def render(job,out,mus):
     pics=[get(u) for u in job['m'][:5]]; S=[slide(p) for p in pics]; n=len(S); album=len(job['m'])>1
@@ -58,24 +58,23 @@ def render(job,out,mus):
     top=max(s['y']+s['ch'] for s in S); OV=[overlay(n,i,job['ad'],top,album) for i in range(n)]
     bed=f"{mus}/{BED.get(job['brand'],'synth')}.mp3"
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',bed,'-map','0:v','-map','1:a','-t',str(D),'-af',f'loudnorm=I=-15:TP=-1.5:LRA=9,afade=t=out:st={D-1.2}:d=1.2,aresample=48000','-c:v','libx264','-preset','veryfast','-crf','19','-profile:v','high','-pix_fmt','yuv420p','-g','30','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','160k','-ac','2','-movflags','+faststart',out],stdin=subprocess.PIPE)
-    def scene(i,t,first):
-        s=S[i]; ox=int(W*.05*(1+math.sin(t*.35+i))); oy=int(H*.05*(1+math.cos(t*.3+i)))
-        bg=s['bg'][oy:oy+H,ox:ox+W]
-        bg=cv2.multiply(bg,cv2.merge([s['S']]*3),scale=1/255)
-        z=(1.0 if first else .965+.035*ease(t/.45))+.022*min(1,t/per)
-        cy=s['y']+s['ch']/2; M=np.float32([[z,0,W/2*(1-z)],[0,z,cy*(1-z)+4*math.sin(t*1.3)]])
+    def back(i,T):
+        s=S[i]; ox=int(W*.05*(1+math.sin(T*.35))); oy=int(H*.05*(1+math.cos(T*.3))); return cv2.multiply(s['bg'][oy:oy+H,ox:ox+W],cv2.merge([s['S']]*3),scale=1/255)
+    def card(bg,i,t,dx,first):
+        s=S[i]; z=(1.0 if first else .965+.035*ease(t/.45))+.022*min(1,t/per)
+        cy=s['y']+s['ch']/2; M=np.float32([[z,0,W/2*(1-z)+dx],[0,z,cy*(1-z)+4*math.sin(t*1.3)]])
         C=cv2.warpAffine(s['C'],M,(W,H),flags=cv2.INTER_LINEAR); A=cv2.warpAffine(s['A'],M,(W,H),flags=cv2.INTER_LINEAR)
         q=(t-(.5 if album else .9))%(3 if album else 4.5)
         if 0<q<1.0 and t>.4:
-            xo=int(W*1.75-q*W*1.9+0); xo=max(0,min(W,xo)); g=cv2.multiply(SW[:,xo:xo+W],A,scale=1/255); C=cv2.add(C,cv2.merge([g]*3))
+            xo=max(0,min(W,int(W*1.75-q*W*1.9))); g=cv2.multiply(SW[:,xo:xo+W],A,scale=1/255); C=cv2.add(C,cv2.merge([g]*3))
         return cv2.add(cv2.multiply(bg,cv2.merge([255-A]*3),scale=1/255),C)
+    X=.33
     for fr in range(N):
-        T=fr/FPS; i=min(n-1,int(T/per)); t=T-i*per
-        f=scene(i,t,i==0)
-        X=.3
+        T=fr/FPS; i=min(n-1,int(T/per)); t=T-i*per; f=back(i,T)
         if album and i>0 and t<X:
-            e=ease(t/X); pv=scene(i-1,per+t,i==1); o=int(W*(1-e))
-            if o>0: g=np.empty_like(f); g[:,:o]=pv[:,W-o:]; g[:,o:]=f[:,:W-o]; f=g
+            e=ease(t/X); f=cv2.addWeighted(back(i-1,T),1-e,f,e,0)
+            f=card(f,i-1,per+t,-W*e,i==1); f=card(f,i,t,W*(1-e),False)
+        else: f=card(f,i,t,0,i==0)
         rgb,ia=OV[i]; f=cv2.add(cv2.multiply(f,ia,scale=1/255),rgb)
         p.stdin.write(f.tobytes())
     p.stdin.close(); assert p.wait()==0
