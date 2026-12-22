@@ -21,7 +21,8 @@ def slide(im):
     b=cv2.GaussianBlur(b,(0,0),17); b=cv2.resize(b,None,fx=4,fy=4,interpolation=cv2.INTER_LINEAR)
     y0=(b.shape[0]-int(H*1.1))//2; x0=(b.shape[1]-int(W*1.1))//2
     b=b[max(0,y0):max(0,y0)+int(H*1.1),max(0,x0):max(0,x0)+int(W*1.1)]
-    b=cv2.convertScaleAbs(b,alpha=.58,beta=10)
+    hs=cv2.cvtColor(b,cv2.COLOR_BGR2HSV); hs[...,1]=cv2.convertScaleAbs(hs[...,1],alpha=1.9); b=cv2.cvtColor(hs,cv2.COLOR_HSV2BGR)
+    lum=max(1.0,float(cv2.cvtColor(b,cv2.COLOR_BGR2GRAY).mean())); b=cv2.convertScaleAbs(b,alpha=min(1.15,66/lum),beta=6)  # every background lands dark enough for white text
     k=min(BW/w,BH/h); cw,ch=int(w*k),int(h*k)
     c=cv2.resize(im,(cw,ch),interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC)
     # full-canvas card layer with rounded corners + soft shadow
