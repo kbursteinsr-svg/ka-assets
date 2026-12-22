@@ -1,0 +1,55 @@
+[
+ {
+  "id": "qj-trim-a",
+  "tpl": "qj-photo",
+  "photo": "img/beard-fade-profile.jpg",
+  "pos": "center 30%",
+  "kicker": "How to trim your beard",
+  "headline": "Trim it dry, longest guard first",
+  "size": 92,
+  "article": "how-to-trim-beard",
+  "board": "226235649970704487",
+  "title": "How to Trim Your Beard at Home: Start Dry, Longest Guard First",
+  "description": "Trim your beard dry, because wet hair hangs longer than it sits, and start with a guard longer than you want so you never take off too much. A step-by-step beard trimming guide for home.",
+  "alt": "Profile of a man with a trimmed beard and a fade haircut"
+ },
+ {
+  "id": "qj-trim-list",
+  "tpl": "qj-list",
+  "photo": "img/beard-combing-closeup.jpg",
+  "kicker": "Beard trim at home",
+  "headline": "5 steps to an even trim",
+  "size": 80,
+  "items": [
+   ["Prep", "Wash, towel dry and comb it out the way it grows. No oil or balm yet."],
+   ["Length", "Start one guard longer than you want. Go down one size until it cuts."],
+   ["Even", "Same number of passes on each side, then check both sides."],
+   ["Neckline", "Two fingers above the Adam's apple, curving back behind the ears."],
+   ["Finish", "A few drops of beard oil, roots out, then comb through."]
+  ],
+  "article": "how-to-trim-beard",
+  "board": "226235649970704489",
+  "title": "How to Trim a Beard Step by Step: Prep, Length, Neckline",
+  "description": "Five steps to trim your beard evenly at home, from prepping it dry to finding the right clipper guard and setting the neckline. Save this beard trimming checklist for your next trim.",
+  "alt": "Close-up of a man combing his beard"
+ },
+ {
+  "id": "qj-trim-lines",
+  "tpl": "qj-list",
+  "photo": "img/grooming-shelf-morning.jpg",
+  "kicker": "Where the beard lines go",
+  "headline": "Neckline, cheeks, mustache",
+  "size": 76,
+  "items": [
+   ["Neckline", "About two fingers above the Adam's apple. Set it lower first; too high reads as a chin strap."],
+   ["Cheek line", "Keep the natural line and clear only the strays. Higher than you think."],
+   ["Mustache", "Comb it down, trim along the top of the lip a little at a time, smile and check."],
+   ["Sideburns", "A guard or two shorter than the beard if your sides are faded."]
+  ],
+  "article": "how-to-trim-beard",
+  "board": "226235649970704487",
+  "title": "Beard Neckline and Cheek Line: Where to Trim Your Beard",
+  "description": "Where to set your beard neckline and cheek line, how to tidy a mustache and how short to keep sideburns with a fade. Beard shaping tips to save before your next trim.",
+  "alt": "Men's grooming products on a bathroom shelf in morning light"
+ }
+]
