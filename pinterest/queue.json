@@ -1350,7 +1350,13 @@
     "link": "https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3035783&ued=https%3A%2F%2Fwww.alorair.com%2Fproduct-details%2Falorair-storm-lgr-extreme-hot-sale&clickref=fhf-pin-alorair-lgr-extreme",
     "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/1b165c23-178f-476b-80c7-321283fe88c3.jpg",
     "batch": "fhf/fhf_batch12.json",
-    "queued_at": "2026-12-22"
+    "queued_at": "2026-12-22",
+    "design": "fhf-product",
+    "product": "AlorAir Storm LGR Extreme Dehumidifier",
+    "product_url": "https://www.alorair.com/product-details/alorair-storm-lgr-extreme-hot-sale",
+    "price_seen": "$674.29 at alorair.com, Dec 22 2026",
+    "headline": "Dry a flooded room after the storm",
+    "link_checked": "2026-12-22"
   },
   {
     "id": "fhf-alorair-ventirmax300",
@@ -1366,6 +1372,12 @@
     "link": "https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3035783&ued=https%3A%2F%2Fwww.alorair.com%2Fproduct-details%2Falorair-ventirmax-300s&clickref=fhf-pin-alorair-ventirmax-300s",
     "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_31w4G437YEMK3K2sbItTKeiIG3u/f57ccb06-830d-4872-87e8-7b0937e3bd6d.jpg",
     "batch": "fhf/fhf_batch12.json",
-    "queued_at": "2026-12-22"
+    "queued_at": "2026-12-22",
+    "design": "fhf-product",
+    "product": "AlorAir VentirMax 300S Ventilation Fan",
+    "product_url": "https://www.alorair.com/product-details/alorair-ventirmax-300s",
+    "price_seen": "$65.24 at alorair.com, Dec 22 2026",
+    "headline": "Move damp air out of the crawl space",
+    "link_checked": "2026-12-22"
   }
 ]
