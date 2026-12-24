@@ -1094,9 +1094,9 @@
     "id": "qj-video-fade-upkeep",
     "account": "qj",
     "kind": "video",
-    "status": "queued",
-    "posted_at": null,
-    "pin_id": null,
+    "status": "posted",
+    "posted_at": "2026-12-23",
+    "pin_id": "226235581280104228",
     "board_id": "226235649970704483",
     "title": "How Often to Get a Fade: Upkeep for Fades vs Tapers",
     "description": "Feel a clear line where short meets long? For most men a fade needs a touch-up around day 14 to 21, while a taper grows out more slowly. Fade vs taper upkeep, explained.",
@@ -1108,7 +1108,8 @@
     "file": "pinterest/qj/video/2026-12-05_qj-fade-upkeep.mp4",
     "created": "2026-12-12",
     "queued_at": "2026-12-12",
-    "note": "720w crf30, 420 KB, 16s"
+    "note": "720w crf30, 420 KB, 16s",
+    "media_id": "4148694393967661376"
   },
   {
     "id": "qj-video-attractive-haircuts",
