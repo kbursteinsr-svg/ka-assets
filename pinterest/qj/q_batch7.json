@@ -1,0 +1,218 @@
+[
+ {
+  "id": "qj-girls-date",
+  "tpl": "qj-photo",
+  "photo": "img/choosing-a-haircut-mirror.jpg",
+  "pos": "center 30%",
+  "kicker": "Date-night haircuts",
+  "headline": "Clean, sharp and on purpose",
+  "size": 92,
+  "article": "what-haircut-do-girls-like",
+  "board": "226235649970704481",
+  "title": "Date Night Haircuts for Men: What Women Actually Notice",
+  "description": "Women notice three things in a man's haircut: whether it suits his face, whether it looks intentional and whether it looks clean. A simple, sharp men's haircut beats a grown-out shaggy one before any date night.",
+  "alt": "Man checking his haircut in a mirror"
+ },
+ {
+  "id": "qj-girls-trend",
+  "tpl": "qj-chart",
+  "photo": "img/soft-wolf-cut-street.jpg",
+  "pos": "52% center",
+  "kicker": "Pinterest searches, year over year",
+  "headline": "Men's haircut trends 2026",
+  "size": 84,
+  "sub": "The cuts men searched for most, by growth.",
+  "rows": [
+   [
+    "Soft wolf cut",
+    "+1,154%",
+    100
+   ],
+   [
+    "Beard fade",
+    "+764%",
+    66
+   ],
+   [
+    "Modern wolf cut",
+    "+553%",
+    48
+   ],
+   [
+    "Modern mullet",
+    "+223%",
+    19
+   ],
+   [
+    "Korean two block",
+    "+212%",
+    18
+   ]
+  ],
+  "note": "Search growth from the Pinterest Men's Trend Report 2026, as cited in The Q Journal.",
+  "article": "what-haircut-do-girls-like",
+  "board": "226235649970704489",
+  "title": "Men's Haircut Trends 2026: Wolf Cut, Beard Fade, Modern Mullet",
+  "description": "The soft wolf cut, beard fade and modern mullet led men's haircut trends in 2026 Pinterest searches. See the growth chart and which attractive haircuts for men are worth asking for.",
+  "alt": "Chart of 2026 men's haircut search trends over a photo of a man with a soft wolf cut"
+ },
+ {
+  "id": "qj-styling-vs",
+  "tpl": "qj-vs",
+  "photo": "img/pomade-hands-combed-back.jpg",
+  "kicker": "Know your hair product",
+  "headline": "Pomade vs clay",
+  "size": 110,
+  "a": {
+   "title": "Pomade",
+   "lines": [
+    "Shine and a clean, combed look.",
+    "For side parts and slick-backs.",
+    "Can flatten fine hair, so use less than you think."
+   ]
+  },
+  "b": {
+   "title": "Clay",
+   "lines": [
+    "Matte hold for texture.",
+    "For textured crops and fades with length on top.",
+    "The most forgiving in humidity."
+   ]
+  },
+  "article": "pomade-vs-clay-vs-gel",
+  "board": "226235649970704485",
+  "title": "Pomade vs Clay: Which Men's Hair Product You Need",
+  "description": "Pomade gives shine and a combed look; clay gives matte hold and texture and copes best with humidity. Compare pomade vs clay side by side and pick by the style you wear.",
+  "alt": "Man combing pomade through slicked-back hair"
+ },
+ {
+  "id": "qj-styling-howto",
+  "tpl": "qj-list",
+  "photo": "img/humid-morning-clay.jpg",
+  "kicker": "How to apply it",
+  "headline": "Use less than you think",
+  "size": 80,
+  "items": [
+   [
+    "Start pea-sized",
+    "You can always add. Too much is why a style falls by noon."
+   ],
+   [
+    "Pomade",
+    "Warm it between your palms, then comb it through."
+   ],
+   [
+    "Clay",
+    "A fingertip through dry hair, then twist and pinch."
+   ],
+   [
+    "Gel",
+    "On damp hair. Style once and leave it while it sets."
+   ],
+   [
+    "Powder",
+    "A pinch at the roots for lift, or as a base under clay."
+   ]
+  ],
+  "article": "pomade-vs-clay-vs-gel",
+  "board": "226235649970704489",
+  "title": "How to Apply Pomade, Clay, Gel and Powder: Men's Styling Guide",
+  "description": "How much hair product to use and how to apply pomade, clay, gel and powder so your style holds all day. Save this men's hair styling cheat sheet.",
+  "alt": "Man styling his hair with clay on a humid morning"
+ },
+ {
+  "id": "qj-perm-care",
+  "tpl": "qj-list",
+  "photo": "img/curly-hair-low-taper.jpg",
+  "kicker": "Men's perm aftercare",
+  "headline": "Keep the curl longer",
+  "size": 80,
+  "items": [
+   [
+    "First 48 hours",
+    "Don't wash or wet it, and skip tight hats while it sets."
+   ],
+   [
+    "Shampoo",
+    "Sulfate-free, and condition every wash."
+   ],
+   [
+    "Detangle",
+    "Fingers or a wide-tooth comb, never a brush."
+   ],
+   [
+    "Dry",
+    "Air-dry, or diffuse on low heat."
+   ],
+   [
+    "Swim",
+    "Rinse right after. Chlorine is hard on permed hair."
+   ]
+  ],
+  "article": "mens-perm-guide",
+  "board": "226235649970704489",
+  "title": "Men's Perm Aftercare: The First 48 Hours and After",
+  "description": "How to care for a men's perm so it lasts three to six months: what to skip in the first 48 hours, which shampoo to use and how to dry it. Save this perm aftercare checklist.",
+  "alt": "Man with permed curls on top and a low taper on the sides"
+ },
+ {
+  "id": "qj-toupee-vs",
+  "tpl": "qj-vs",
+  "photo": "img/hair-system-workbench.jpg",
+  "kicker": "Hair systems for men",
+  "headline": "Tape vs adhesive",
+  "size": 104,
+  "a": {
+   "title": "Tape",
+   "lines": [
+    "Easier to remove and reapply.",
+    "Goes on a cleanly shaved area.",
+    "A good place to start."
+   ]
+  },
+  "b": {
+   "title": "Adhesive",
+   "lines": [
+    "Holds longer between changes.",
+    "Liquid, on a cleanly shaved area.",
+    "Either way, reattach every two to four weeks."
+   ]
+  },
+  "article": "toupee-hair-system-guide",
+  "board": "226235649970704484",
+  "title": "Hair System Tape vs Adhesive: How Men's Toupees Attach",
+  "description": "Tape is easier to remove and reapply, while liquid adhesive holds longer; most hair systems are reattached every two to four weeks. A hair system doesn't regrow hair, so for hair loss itself talk to a dermatologist.",
+  "alt": "Men's hair system on a workbench"
+ },
+ {
+  "id": "qj-321-ask",
+  "tpl": "qj-list",
+  "photo": "img/low-taper-barber-chair.jpg",
+  "kicker": "In the barber's chair",
+  "headline": "How to ask for a 3-2-1",
+  "size": 80,
+  "items": [
+   [
+    "Say it like this",
+    "\"Number 3 on top, 2 on the sides, 1 around the edges and neckline, blended.\""
+   ],
+   [
+    "Want more contrast?",
+    "Ask for a 4-2-1 or a 3-1-0.5."
+   ],
+   [
+    "Round face",
+    "A 4-2-1 keeps a little more length on top."
+   ],
+   [
+    "Upkeep",
+    "Every two to four weeks. At week three it still looks like a haircut."
+   ]
+  ],
+  "article": "3-2-1-rule-mens-haircuts",
+  "board": "226235649970704481",
+  "title": "How to Ask for a 3-2-1 Haircut: What to Tell Your Barber",
+  "description": "The exact words for a 3-2-1 men's haircut, plus when to ask for a 4-2-1 or 3-1-0.5 instead. A low-maintenance short haircut that still looks sharp at week three.",
+  "alt": "Man with a low taper haircut in a barber chair"
+ }
+]
