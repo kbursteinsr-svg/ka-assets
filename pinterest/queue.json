@@ -1115,9 +1115,9 @@
     "id": "qj-video-attractive-haircuts",
     "account": "qj",
     "kind": "video",
-    "status": "queued",
-    "posted_at": null,
-    "pin_id": null,
+    "status": "posted",
+    "posted_at": "2026-12-24",
+    "pin_id": "226235581280139754",
     "board_id": "226235649970704481",
     "title": "Most Attractive Men's Haircuts: What Women Actually Notice",
     "description": "It is fit, not the trend: does the haircut suit his face, look intentional and stay clean at the edges. Five men's haircuts that work, from the textured crop to the low taper.",
@@ -1129,7 +1129,8 @@
     "file": "pinterest/qj/video/2026-12-08_qj-attractive-haircuts.mp4",
     "created": "2026-12-12",
     "queued_at": "2026-12-12",
-    "note": "720w crf30, 538 KB, 24s"
+    "note": "720w crf30, 538 KB, 24s",
+    "media_id": "4151595412178212352"
   },
   {
     "id": "fhf-alorair-gf600a",
