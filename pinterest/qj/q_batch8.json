@@ -1,0 +1,65 @@
+[
+ {
+  "id": "qj-beard-howto",
+  "tpl": "qj-list",
+  "photo": "img/beard-fade-profile.jpg",
+  "kicker": "Beard oil and balm, step by step",
+  "headline": "Soft and shaped, not wiry",
+  "size": 80,
+  "items": [
+   ["After a shower", "A few drops of oil while the beard is still slightly damp."],
+   ["Down to the skin", "Work the oil in with your fingertips, then comb through."],
+   ["Balm second", "Medium or full beard? Warm a little balm between your palms."],
+   ["Shape it", "Set the shape with a comb or brush."],
+   ["In Florida heat", "Fewer drops of oil and a lighter hand with balm."]
+  ],
+  "article": "beard-oil-vs-beard-balm",
+  "board": "226235649970704487",
+  "title": "How to Use Beard Oil and Beard Balm: Step-by-Step Beard Care",
+  "description": "How to apply beard oil and beard balm in the right order: oil after a shower down to the skin, then a little balm to shape a medium or full beard. Save this beard care routine.",
+  "alt": "Profile of a man with a faded, well-shaped beard"
+ },
+ {
+  "id": "qj-gift-valentine",
+  "tpl": "qj-photo",
+  "photo": "img/styling-products-counter.jpg",
+  "pos": "center 40%",
+  "kicker": "Valentine's Day gifts for him",
+  "headline": "One good product beats a box of five",
+  "size": 84,
+  "article": "mens-grooming-gift-guide",
+  "board": "226235649970704488",
+  "title": "Valentine's Day Gifts for Him: Grooming Gifts He'll Actually Use",
+  "description": "The best grooming gift for him matches how he already wears his hair and beard. Not sure what he uses? Start with a beard oil or an SPF moisturizer, two Valentine's Day gifts for men that suit almost anyone.",
+  "alt": "Men's grooming and styling products on a bathroom counter"
+ },
+ {
+  "id": "qj-receding-vs",
+  "tpl": "qj-vs",
+  "photo": "img/clipper-guards-flat-lay.jpg",
+  "kicker": "Receding hairline haircuts",
+  "headline": "Go shorter, not longer",
+  "size": 100,
+  "a": {
+   "title": "Works",
+   "lines": [
+    "Buzz cut with a sharp line-up.",
+    "Textured crop with a short, messy fringe.",
+    "Low or mid fade so the top looks fuller."
+   ]
+  },
+  "b": {
+   "title": "Backfires",
+   "lines": [
+    "Comb-overs and long slick-backs.",
+    "Heavy, shiny pomade that shows scalp.",
+    "Letting it grow out between cuts."
+   ]
+  },
+  "article": "haircuts-for-receding-hairline",
+  "board": "226235649970704484",
+  "title": "Haircuts for a Receding Hairline: What Works and What Backfires",
+  "description": "The best haircuts for a receding hairline go shorter and add texture, like a buzz cut, textured crop or low fade, while comb-overs and long slick-backs make it more obvious. To treat thinning itself, talk to a dermatologist.",
+  "alt": "Clipper guards laid out on a barber's counter"
+ }
+]
