@@ -1,0 +1,47 @@
+[
+ {
+  "id": "qj-curly-vs",
+  "tpl": "qj-vs",
+  "photo": "img/barbershop-interior.jpg",
+  "kicker": "Men's curly haircuts",
+  "headline": "Cut for the curl, not the comb",
+  "size": 92,
+  "a": {"title": "Works", "lines": ["Shape judged on dry hair, by the curl.", "Short sides with length on top.", "Weight taken out of thick curls."]},
+  "b": {"title": "Backfires", "lines": ["Cut wet and straight like straight hair.", "Too short on top for the curl to show.", "Thinned-out fine curls that go flat."]},
+  "article": "curly-haircuts-for-men",
+  "board": "226235649970704481",
+  "title": "Curly Haircuts for Men: What Works and What Backfires",
+  "description": "The best men's curly haircuts are shaped dry around the curl, usually short sides with length on top. Cutting curly hair wet and straight is the mistake that makes it spring up short and round.",
+  "alt": "Barbershop interior with chairs and mirrors"
+ },
+ {
+  "id": "qj-trim-vs",
+  "tpl": "qj-vs",
+  "photo": "img/beard-fade-profile.jpg",
+  "kicker": "How to trim your beard",
+  "headline": "Fix the lines, keep the length",
+  "size": 92,
+  "a": {"title": "Do", "lines": ["Trim dry, longest guard first.", "Neckline two fingers above the Adam's apple.", "Same number of passes on each side."]},
+  "b": {"title": "Don't", "lines": ["Trim a soaking wet beard.", "Start with a short guard.", "Cut the neckline into a tight U."]},
+  "article": "how-to-trim-beard",
+  "board": "226235649970704487",
+  "title": "How to Trim Your Beard at Home: Do This, Not That",
+  "description": "Trim your beard dry and start with the longest guard, then set the neckline about two fingers above the Adam's apple. Most messy beards aren't too long, they just have no edges.",
+  "alt": "Profile of a man with a faded, well-shaped beard"
+ },
+ {
+  "id": "qj-face-vs",
+  "tpl": "qj-vs",
+  "photo": "img/choosing-a-haircut-mirror.jpg",
+  "kicker": "What haircut should I get?",
+  "headline": "Round face vs long face",
+  "size": 96,
+  "a": {"title": "Round", "lines": ["Height on top, tight sides.", "Quiff or textured top with a mid or high fade.", "Skip blunt fringes."]},
+  "b": {"title": "Long", "lines": ["Keep the height down.", "Some length left on the sides.", "Side part or a fringe swept to one side."]},
+  "article": "what-haircut-should-i-get",
+  "board": "226235649970704489",
+  "title": "Best Haircut for Your Face Shape: Round Face vs Long Face",
+  "description": "A round face needs height on top and tight sides, while a long face needs the opposite: less height and some length on the sides. Use this face shape haircut guide before your next cut.",
+  "alt": "Man looking in a mirror while choosing a haircut"
+ }
+]
