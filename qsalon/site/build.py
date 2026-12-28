@@ -19,7 +19,7 @@ SITE = {
     "site": "https://www.theqsalonsrq.com",
 }
 B = SITE
-IMG_HERO = "mens-haircut-sarasota-silver-swept-back"
+IMG_HERO = "q/3998408"
 IMG_SHARE = "/assets/the-q-journal-mens-grooming-share.jpg"
 TODAY = datetime.date.today().isoformat()
 BYLINE = "The Q Journal"
@@ -102,9 +102,9 @@ SEO_LINKS = [
 # Former salon service and area pages. Since Dec 10 2026 (booking back on) local/salon-intent URLs 301 to the salon page.
 RETIRED = {
     "mens-hair-salon-sarasota": "/mens-haircut-sarasota", "barber-sarasota": "/mens-haircut-sarasota",
-    "executive-haircut-sarasota": "/mens-haircut-sarasota", "skin-fade-sarasota": "/mens-haircut-sarasota",
-    "mens-hair-color-sarasota": "/mens-haircut-sarasota", "mens-facial-sarasota": "/mens-haircut-sarasota",
-    "kids-haircut-sarasota": "/mens-haircut-sarasota", "mens-grooming-sarasota": "/mens-haircut-sarasota",
+    "executive-haircut-sarasota": "/mens-haircut-sarasota", 
+    "mens-hair-color-sarasota": "/mens-haircut-sarasota", 
+     "mens-grooming-sarasota": "/mens-haircut-sarasota",
     "mens-haircut-lido-key": "/mens-haircut-sarasota", "mens-haircut-lakewood-ranch": "/mens-haircut-sarasota",
     "mens-haircut-siesta-key": "/mens-haircut-sarasota", "mens-haircut-longboat-key": "/mens-haircut-sarasota",
 }
@@ -294,7 +294,7 @@ def head(title, desc, path, crumb, og_type="website"):
     preload = (f'<link rel="preload" as="image" href="/assets/{IMG_HERO}.webp" type="image/webp" fetchpriority="high">'
                if path == "index.html" else "")
     if path in V.PLAN:
-        og_img, og_w, og_h, og_alt = f"{V.ED}/{V.hero_name(path)}.jpg", 1024, 683, V.PHOTOS[V.hero_name(path)]
+        og_img, og_w, og_h, og_alt = B["site"] + V.stock(V.hero_name(path)), 800, V.height(V.hero_name(path)), "Grooming editorial photograph"
     else:
         og_img, og_w, og_h, og_alt = B["site"] + IMG_SHARE, 1200, 630, "The Q Journal, a men's grooming journal"
     return f"""<title>{title}</title>
@@ -342,7 +342,7 @@ def header(active):
     return f"""<header class="top"><div class="wrap top-in">
 <a class="brand" href="index.html" aria-label="The Q Salon for Men home"><span class="mono" aria-hidden="true">Q</span><span class="brand-t">The Q Salon for Men<small>Sarasota · The Q Journal</small></span></a>
 <nav class="nav" aria-label="Main">{desk}</nav>
-{S.book_btn("Book your cut", "btn btn-brass btn-sm-b book-top", "header")}
+{S.book_btn("Book now", "btn btn-brass btn-sm-b book-top", "header")}
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
 <div class="mnav" id="mnav" hidden><div class="wrap">
@@ -473,12 +473,19 @@ def redirects():
     lines.append(f"/booking {S.BOOK_URL} 302")
     return "\n".join(lines) + "\n"
 
+SERVICE_NAV = '<nav class="qnav" aria-label="Sarasota salon services"><a href="/skin-fade-sarasota">Skin fades</a><a href="/mens-facial-sarasota">Men’s facials</a><a href="/kids-haircut-sarasota">Kids’ cuts</a><a href="/gray-blending-sarasota">Gray blending</a></nav>'
+EXTRA_HEAD = '<style>.qnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px 12px;background:#f4f1eb;color:#162534}.qnav a{padding:10px 14px;border:1px solid #c7b89f;border-radius:30px;font:600 15px/1.4 sans-serif}.qnav a:hover,.qnav a:focus{background:#162534;color:white}.qsvc{max-width:760px;margin:auto;padding:42px 6%}.qsvc h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:16px 0}.qsvc h2{font-size:28px;margin:32px 0 8px}.qsvc p{font-size:18px;line-height:1.55;margin:16px 0}.qsvc p a{text-decoration:underline}.qsvc small{letter-spacing:2px}.qsvc hr{margin:28px 0}.qsvc .btn{margin:6px 0}.pthumb img{object-fit:cover;object-position:50% 38%}\n@media(max-width:740px){.book-bar{display:none!important}body{padding-bottom:0!important}.top .book-top{display:inline-flex!important;font-size:14px;padding:9px 13px}.top .brand-t{display:none}.post .pthumb,.post.lead .pthumb{height:clamp(125px,42vw,205px)!important;min-height:0!important;aspect-ratio:auto!important}.post p{display:none}.post h3,.post.lead h3{font-size:23px!important;line-height:1.22}.hero2 .h2-media{order:2}.hero2 .h2-copy{order:1}.h2-frame{max-height:42vh}.qnav a{font-size:14px;padding:10px}.ed-hero img{max-height:34vh;object-fit:cover}}\n</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-V0NPW7N594"></script><script>\nwindow.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}\ngtag(\'js\',new Date());gtag(\'config\',\'G-V0NPW7N594\');\nlet depths=[25,50,75,90];addEventListener(\'scroll\',()=>{const d=document.documentElement.scrollHeight-innerHeight;if(d>0)while(depths.length&&scrollY*100/d>=depths[0])gtag(\'event\',\'reading_depth\',{percent_scrolled:depths.shift()})},{passive:true})\n</script>'
+
 def page(path, title, desc, body, crumb="", og_type="website"):
+    if path in ('blog.html','index.html', S.SALON_PATH):
+        body=body.replace('</section>', '</section>'+SERVICE_NAV, 1)
+    else:
+        body+=SERVICE_NAV
     if crumb:
         body = body.replace('<section class="page-hero"><div class="wrap">', '<section class="page-hero"><div class="wrap">' + crumbs(crumb), 1)
     return clean_links(f"""<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-{head(title, desc, path, crumb, og_type)}
+{head(title, desc, path, crumb, og_type)}{EXTRA_HEAD}
 </head><body>
 {header(path)}
 <main id="main">{body}</main>
@@ -510,7 +517,7 @@ GUIDE_TITLE = "The grooming guide: eight habits worth keeping"
 GUIDE_META = "Practical men's grooming tips from The Q Journal: fades, styling products, gray blending, razor bumps and beard care in Florida humidity."
 
 guide_article = {"@context": "https://schema.org", "@type": "Article", "headline": GUIDE_TITLE, "description": GUIDE_META,
-                 "dateModified": TODAY, "mainEntityOfPage": url("grooming-guide.html"), "image": f"{V.ED}/{V.hero_name('grooming-guide.html')}.jpg",
+                 "dateModified": TODAY, "mainEntityOfPage": url("grooming-guide.html"), "image": B["site"]+V.stock(V.hero_name('grooming-guide.html')),
                  "author": author(), "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"}
 GUIDE_RELATED = "<!--GUIDE_RELATED-->"
 guide = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Grooming guide</p><h1>Eight grooming habits worth keeping.</h1>
@@ -953,7 +960,7 @@ def blog_post(p):
     article = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"], "description": p["meta"],
                "keywords": ", ".join(p.get("tags", [])), "wordCount": words, "articleSection": p["eyebrow"].split(" · ")[0],
                "datePublished": p["date"], "dateModified": TODAY, "mainEntityOfPage": url(p["path"]),
-               "image": {"@type": "ImageObject", "url": f"{V.ED}/{V.hero_name(p['path'])}.jpg", "width": 1024, "height": 683},
+               "image": {"@type": "ImageObject", "url": B["site"]+V.stock(V.hero_name(p['path'])), "width": 800, "height": V.height(V.hero_name(p['path']))},
                "author": author(), "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"}
     related = "".join(f'<a href="{h}">{t}</a>' for h, t in SEO_LINKS if h != p["path"])
     return f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">{esc(p['eyebrow'])}</p><h1>{esc(p['h1'])}</h1>
@@ -989,9 +996,7 @@ blog_index = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow"
 home = f"""
 <section class="hero2">
 <figure class="h2-media"><div class="h2-frame">
-{pic(IMG_HERO, "Man with a swept-back men's haircut, natural silver kept, and a sculpted salt-and-pepper beard", 900, 1110, lazy=False)}
-<span class="h2-tag t1"><i></i>01 · Swept-back cut, natural silver kept</span>
-<span class="h2-tag t2"><i></i>02 · Beard sculpted &amp; lined</span>
+<picture><img src="/assets/q/3998408.webp" width="800" height="533" fetchpriority="high" alt="Scissor work on a short cut"></picture>
 <span class="h2-issue">The Q Journal · Issue 2026</span>
 </div></figure>
 <div class="h2-copy"><div class="h2-inner">
@@ -1074,7 +1079,8 @@ about = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Abou
 {S.stylist_band(eyebrow="The salon behind the journal")}
 {journal_cta()}"""
 
-PAGES = [  # (path, <title>, meta description, body, breadcrumb label, og:type)
+SERVICE_PAGES = [('skin-fade-sarasota.html', 'Skin fades and tapers in Sarasota | The Q Salon for Men', 'Compare low, mid and high skin fades with a taper. Book a men’s haircut with Susy at The Q Salon in downtown Sarasota, FL.', '<article class="qsvc"><small>THE Q SALON FOR MEN · SARASOTA</small><h1>Skin fades and tapers in Sarasota</h1><p>Want the sides clean but the curls on top untouched? Tell Susy where you want the shortest section to stop. A low skin fade keeps that transition close to the ear. A higher fade opens up more of the sides.</p><a class="btn btn-brass" data-book="service" href="https://getsqr.co/susy-r-6">See prices &amp; times →</a><p>Monday to Friday, 8:30 AM to 2:30 PM<br/>By appointment · <a href="tel:+19413402389">941-340-2389</a></p><hr/><h2>Should I ask for a taper or a fade?</h2><p>Choose a taper if you want a subtle cleanup at the temples and neckline. For a close finish that wraps around the sides and back, ask for a skin fade. Height and closeness are separate decisions.</p><h2>What should I show Susy?</h2><p>Bring a side view and a photo of the back. Point out how much length you want over the temples, especially if you wear glasses.</p><p><a href="/fade-vs-taper-which-is-better">Compare a fade and a taper →</a></p><a class="btn btn-brass" data-book="service-bottom" href="https://getsqr.co/susy-r-6">Book with Susy →</a></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Skin fades", "url": "https://www.theqsalonsrq.com/skin-fade-sarasota", "areaServed": "Sarasota, FL", "provider": {"@type": "HairSalon", "name": "The Q Salon for Men", "url": "https://www.theqsalonsrq.com/"}}</script>', 'Skin fades', 'website'), ('mens-facial-sarasota.html', 'Men’s facials in downtown Sarasota | The Q Salon for Men', 'Book a gentleman’s facial with a hot towel in downtown Sarasota. Pair your facial with a men’s haircut at The Q Salon.', '<article class="qsvc"><small>THE Q SALON FOR MEN · SARASOTA</small><h1>Men’s facials in downtown Sarasota</h1><p>The gentleman’s facial at The Q pairs a cleanse and exfoliation with a hot towel and moisturizer. You can combine it with a haircut during a weekday visit to Susy’s private salon.</p><a class="btn btn-brass" data-book="service" href="https://getsqr.co/susy-r-6">See prices &amp; times →</a><p>Monday to Friday, 8:30 AM to 2:30 PM<br/>By appointment · <a href="tel:+19413402389">941-340-2389</a></p><hr/><h2>How do I book a haircut and facial together?</h2><p>Check both services in Squire before choosing your time. If you only see a slot for the haircut, call Susy first so she can allow time for both.</p><h2>What if I wear a beard?</h2><p>Tell Susy which areas you want her to focus on and how you normally care for the skin around your beard. Mention any products you prefer to avoid before the cleanse.</p><p><a href="/mens-haircut-sarasota">Explore haircut options →</a></p><a class="btn btn-brass" data-book="service-bottom" href="https://getsqr.co/susy-r-6">Book with Susy →</a></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Men\\u2019s facials", "url": "https://www.theqsalonsrq.com/mens-facial-sarasota", "areaServed": "Sarasota, FL", "provider": {"@type": "HairSalon", "name": "The Q Salon for Men", "url": "https://www.theqsalonsrq.com/"}}</script>', 'Men’s facials', 'website'), ('kids-haircut-sarasota.html', 'Kids’ haircuts in Sarasota for children under 12 | The Q Salon for Men', 'Book a kids’ haircut for a child under 12 in downtown Sarasota. Plan back-to-back father and son haircuts with Susy.', '<article class="qsvc"><small>THE Q SALON FOR MEN · SARASOTA</small><h1>Kids’ haircuts in Sarasota for children under 12</h1><p>One chair means your child sees the same stylist from the first conversation to the final trim. Susy offers kids’ cuts for children under 12 in her private downtown Sarasota salon.</p><a class="btn btn-brass" data-book="service" href="https://getsqr.co/susy-r-6">See prices &amp; times →</a><p>Monday to Friday, 8:30 AM to 2:30 PM<br/>By appointment · <a href="tel:+19413402389">941-340-2389</a></p><hr/><h2>Can I book a father and son haircut?</h2><p>Reserve two consecutive appointments, one for each cut. Check the children’s option and your own haircut in Squire. Call if you need help matching the times.</p><h2>How can I prepare for the haircut?</h2><p>Bring a picture of a length your child liked. Decide together whether the hair should sit above the ears or cover them. If the buzz of clippers bothers your child, tell Susy before she starts.</p><p><a href="/mens-haircut-sarasota">Choose an adult haircut →</a></p><a class="btn btn-brass" data-book="service-bottom" href="https://getsqr.co/susy-r-6">Book with Susy →</a></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Kids\\u2019 cuts", "url": "https://www.theqsalonsrq.com/kids-haircut-sarasota", "areaServed": "Sarasota, FL", "provider": {"@type": "HairSalon", "name": "The Q Salon for Men", "url": "https://www.theqsalonsrq.com/"}}</script>', 'Kids’ cuts', 'website')]
+PAGES = SERVICE_PAGES + [  # (path, <title>, meta description, body, breadcrumb label, og:type)
     ("index.html", "The Q Salon for Men, Sarasota · Men's Haircuts & The Q Journal", "The Q Salon for Men: private one-chair men's salon in downtown Sarasota. Book your cut with master stylist Susy, plus haircut, beard and grooming guides.", home, "", "website"),
     (S.SALON_PATH, "Men's Haircut Sarasota, FL · The Q Salon for Men", "Men's haircuts in downtown Sarasota: cuts, skin fades, gray blending, facials and kids' cuts by master stylist Susy. Mon-Fri by appointment. Book your cut.", SALON_BODY, "The Salon", "website"),
     (S.GRAY_PATH, "Gray Blending for Men in Sarasota, FL · The Q Salon for Men", "Gray blending for men in downtown Sarasota: Natural Look Color softens gray so it looks like your own hair, not dyed. Private one-chair salon, master stylist Susy, Mon-Fri by appointment.", GRAY_BODY, "Gray Blending", "website"),

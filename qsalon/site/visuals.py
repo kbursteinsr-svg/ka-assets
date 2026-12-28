@@ -39,18 +39,20 @@ PHOTOS = {
     "barbershop-interior": "An empty leather barber chair and mirror in a classic navy and brass barbershop",
 }
 
-def photo(name, caption="", cls="ed", lazy=True, sizes="(max-width: 860px) 100vw, 760px"):
-    alt = _e(PHOTOS[name])
-    load = 'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high" decoding="async"'
-    cap = f'<figcaption>{_e(caption)} <span>{PHOTO_CREDIT}</span></figcaption>' if caption else f'<figcaption><span>{PHOTO_CREDIT}</span></figcaption>'
-    return (f'<figure class="{cls}"><picture>'
-            f'<source type="image/webp" srcset="{ED}/{name}-640.webp 640w, {ED}/{name}.webp 1024w" sizes="{sizes}">'
-            f'<img src="{ED}/{name}.jpg" srcset="{ED}/{name}-640.jpg 640w, {ED}/{name}.jpg 1024w" sizes="{sizes}" '
-            f'alt="{alt}" width="1024" height="683" {load}></picture>{cap}</figure>')
-
+# Pexels editorial stock. IDs correspond to https://www.pexels.com/photo/{id}/
+STOCK = {'barbershop': 1319460, 'beard-combing': 3998429, 'beard-fade': 3998415, 'beard-oil': 1484794, 'choosing': 3998408, 'clipper': 3998389, 'curly': 2379004, 'grooming-gifts': 1319460, 'grooming-shelf': 3993449, 'hair-system': 1453005, 'high-skin': 3998429, 'humid': 1040881, 'low-taper': 2076932, 'pomade-hands': 1805600, 'receding': 1484794, 'soft-wolf': 1040881, 'styling-products': 3998389, 'textured': 1453005}
+def stock(name):
+    num=next((n for key,n in STOCK.items() if name.startswith(key)),1319460)
+    return f"/assets/q/{num}.webp"
+def height(name):
+    return {2076932: 1200, 3998408: 533, 1453005: 533, 3998389: 1200, 3993449: 1200, 1484794: 1000, 2379004: 1208, 1040881: 1000, 1319460: 533, 1805600: 534, 3998415: 1200, 3998429: 1200}[int(stock(name).split('/')[-1][:-5])]
+def photo(name,caption="",cls="ed",lazy=True,sizes=""):
+    load='loading="lazy"' if lazy else 'fetchpriority="high"'
+    return (f'<figure class="{cls}"><picture><img src="{stock(name)}" alt="" width="800" height="{height(name)}" '
+            f'style="width:100%;height:auto;max-height:480px;object-fit:cover;object-position:50% 36%" {load} decoding="async"></picture>'
+            '<figcaption><span>Editorial photography · Pexels</span></figcaption></figure>')
 def thumb(name):
-    return (f'<picture><source type="image/webp" srcset="{ED}/{name}-640.webp">'
-            f'<img src="{ED}/{name}-640.jpg" alt="" width="640" height="427" loading="lazy" decoding="async"></picture>')
+    return f'<picture><img src="{stock(name)}" alt="" width="800" height="{height(name)}" loading="lazy" decoding="async"></picture>'
 
 # ---------- charts & diagrams (inline SVG, brand palette) ----------
 NAVY, BRASS, STONE, INK, MUTED = "#14202e", "#b08d57", "#f3f0ea", "#1b2735", "#6b7280"
