@@ -1,0 +1,102 @@
+[
+ {
+  "id": "qj-pomade-vs",
+  "tpl": "qj-vs",
+  "photo": "img/grooming-shelf-morning.jpg",
+  "kicker": "Best pomade for men",
+  "headline": "Water-based vs oil-based",
+  "size": 76,
+  "a": {
+   "title": "Water",
+   "lines": [
+    "Washes out with shampoo.",
+    "Sets firmer as it dries.",
+    "The easier pick for most men."
+   ]
+  },
+  "b": {
+   "title": "Oil",
+   "lines": [
+    "Re-workable all day.",
+    "Suits classic slick styles.",
+    "Takes more effort to wash out."
+   ]
+  },
+  "article": "best-pomade-for-men",
+  "board": "226235649970704485",
+  "title": "Water-Based vs Oil-Based Pomade: Which Is Better for Men?",
+  "description": "Water-based pomade washes out with shampoo and sets firmer, while oil-based pomade stays re-workable all day for classic slick styles. Here's how to pick the best pomade for your hair.",
+  "alt": "Men's grooming products on a bathroom shelf in morning light",
+  "colsTop": 790
+ },
+ {
+  "id": "qj-gift-vday-list",
+  "tpl": "qj-list",
+  "photo": "img/grooming-gifts-wrapped.jpg",
+  "kicker": "Valentine's gifts for him",
+  "headline": "Pick by how he wears it",
+  "size": 72,
+  "items": [
+   [
+    "The beard guy",
+    "A daily beard oil. A balm too if the beard is full."
+   ],
+   [
+    "The pomade guy",
+    "Medium hold, high shine for a part or slick-back."
+   ],
+   [
+    "The textured look",
+    "A matte clay, or a styling powder for lift."
+   ],
+   [
+    "Skips sunscreen",
+    "A daily facial moisturizer with SPF 30."
+   ],
+   [
+    "Not sure?",
+    "Beard oil or an SPF moisturizer suits almost anyone."
+   ]
+  ],
+  "article": "mens-grooming-gift-guide",
+  "board": "226235649970704488",
+  "title": "Valentine's Day Gift Ideas for Him: Grooming Gifts by Type",
+  "description": "Match the grooming gift to how he already wears his hair and beard: beard oil, a classic pomade, a matte clay or a daily SPF moisturizer. Easy Valentine's Day gift ideas for men.",
+  "alt": "Wrapped men's grooming gifts"
+ },
+ {
+  "id": "qj-pomade-howto",
+  "tpl": "qj-list",
+  "photo": "img/humid-morning-clay.jpg",
+  "kicker": "How to apply pomade",
+  "headline": "Less product, better hold",
+  "size": 72,
+  "items": [
+   [
+    "Start small",
+    "A pea-sized amount is enough to begin."
+   ],
+   [
+    "Warm it up",
+    "Rub it between your palms until it's almost invisible."
+   ],
+   [
+    "Back to front",
+    "Work it in from the back so the front isn't overloaded."
+   ],
+   [
+    "Add only if needed",
+    "More product only if the hold isn't there."
+   ],
+   [
+    "Humid day?",
+    "Matte, strong-grip products last longer than high shine."
+   ]
+  ],
+  "article": "best-pomade-for-men",
+  "board": "226235649970704485",
+  "title": "How to Apply Pomade: How Much to Use for Men's Hair",
+  "description": "Start with a pea-sized amount of pomade, warm it in your palms and work it from the back of the head forward. On humid days, a matte strong-hold product outlasts high shine.",
+  "alt": "Man styling his hair with clay on a humid morning"
+ }
+]
