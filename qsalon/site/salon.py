@@ -19,11 +19,11 @@ IMG = "salon/susy-shampoo-bowl"
 ALT = "Susy, master stylist at The Q Salon for Men, shampooing a client at the black wash bowl in downtown Sarasota"
 AREAS = ["Sarasota", "Downtown Sarasota", "Lido Key", "Siesta Key", "Longboat Key", "Lakewood Ranch"]
 SERVICES = [
-    ("Classic haircut", "Scissor or clipper, shaped to how your hair actually grows, finished with a hot towel."),
-    ("Executive haircut", "The full treatment: consultation, cut, shampoo at the bowl and a styled finish."),
+    ("Classic haircut", "45 minutes. A tailored cut with neck cleanup, shampoo, conditioning, scalp massage and styling."),
+    ("Executive haircut", "60 minutes. A cut with a hot towel, beard and brow cleanup, shampoo, scalp massage and blow-dry."),
     ("Skin fade", "Clean, tight fades and tapers, blended by hand and lined up sharp."),
     ("Gray blending", "Natural Look Color softens gray so it looks like your own hair, not dyed."),
-    ("Gentleman's facial", "Cleanse, exfoliate, hot towel and moisturizer. Pair it with any haircut."),
+    ("Gentleman's facial", "Deep cleansing, exfoliation, facial massage and a cooling mask."),
     ("Kids' cuts", "Under 12. Book them back to back with your own cut."),
 ]
 
@@ -74,7 +74,7 @@ def salon_page_body(esc, arr):
 <div class="acts">{book_btn(where="salon-hero")}<a class="btn btn-line" href="tel:{TEL}" data-call="salon-hero">Call {PHONE}</a></div></div></section>
 {stylist_band(eyebrow="Meet your stylist")}
 <section class="sec" id="services"><div class="wrap split"><div><p class="eyebrow">Services</p><h2>What we do.</h2>
-<p class="muted" style="margin-top:12px">Current prices and open times show on the booking page.</p>
+<p class="muted" style="margin-top:12px"><a class="link" data-service href="/book-sarasota">Compare appointments with Susy</a> before choosing a time on Squire.</p>
 <div class="acts">{book_btn(cls="btn", where="services")}</div></div>
 <div class="prose"><ul class="salon-facts svc">{svc}</ul></div></div></section>
 <section class="sec stone"><div class="wrap split"><div><p class="eyebrow">Good to know</p><h2>Before you book.</h2></div>
@@ -158,7 +158,7 @@ def gray_page_body(esc, arr):
 <h1>Gray blending for men in Sarasota.</h1>
 <p class="lede">Gray blending softens gray instead of covering it all, so your hair still looks like your own hair. Susy does it one client at a time in a private, one-chair salon in downtown Sarasota, by appointment.</p>
 <div class="acts">{book_btn(where="gray-hero")}<a class="btn btn-line" href="tel:{TEL}" data-call="gray-hero">Call {PHONE}</a></div>
-<p class="muted" style="margin-top:12px">Current prices and open times show on the booking page.</p></div></section>
+<p class="muted" style="margin-top:12px"><a class="link" data-service href="/book-sarasota">Compare appointments with Susy</a> before choosing a time on Squire.</p></div></section>
 {stylist_band(eyebrow="Meet your stylist")}
 <section class="sec" id="what-it-is"><div class="wrap split"><div><p class="eyebrow">Gray blending</p><h2>Less gray. Still you.</h2></div>
 <div class="prose">

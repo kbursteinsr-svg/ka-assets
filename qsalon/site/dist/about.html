@@ -269,7 +269,7 @@ matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)tog(f
 <p class="salon-note">Booking opens Squire, where you pick your service and time and see current prices.</p>
 </div></div></section>
 <section class="sec stone"><div class="wrap cta-in"><div><p class="eyebrow">Keep reading</p><h2>More from The Q Journal.</h2><p class="muted" style="margin-top:12px">Practical grooming advice, seasonal guides and product picks, all in one place.</p></div>
-<a class="btn" href="/blog">Browse the journal <span class="arr" aria-hidden="true">→</span></a></div></section><nav class="qnav" aria-label="Sarasota salon services"><a href="/mens-haircut-sarasota">Men’s haircuts</a><a href="/skin-fade-sarasota">Skin fades</a><a href="/mens-facial-sarasota">Men’s facials</a><a href="/kids-haircut-sarasota">Kids’ cuts</a><a href="/gray-blending-sarasota">Gray blending</a></nav></main>
+<a class="btn" href="/blog">Browse the journal <span class="arr" aria-hidden="true">→</span></a></div></section><nav class="qnav" aria-label="Sarasota salon services"><a href="/book-sarasota">Appointments</a><a href="/mens-haircut-sarasota">Men’s haircuts</a><a href="/skin-fade-sarasota">Skin fades</a><a href="/mens-facial-sarasota">Men’s facials</a><a href="/kids-haircut-sarasota">Kids’ cuts</a><a href="/gray-blending-sarasota">Gray blending</a></nav></main>
 <footer class="foot"><div class="wrap">
 <div class="foot-salon"><p><b>The Q Salon for Men</b><br>Downtown Sarasota · Monday to Friday, 8:30 AM to 2:30 PM, by appointment · <a href="tel:+19413402389">(941) 340-2389</a></p>
 <a class="btn btn-brass" href="https://getsqr.co/susy-r-6" target="_blank" rel="noopener" data-book="footer">Book your cut <span class="arr" aria-hidden="true">→</span></a></div>
@@ -282,6 +282,8 @@ matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)tog(f
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
 var h=a.href||'',t=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80),ev=null,
 p={link_text:t,link_url:h,link_location:a.closest('header')?'header':a.closest('footer')?'footer':'body',page_path:location.pathname};
+try{if(new URLSearchParams(location.search).get('utm_medium')==='gbp')sessionStorage.setItem('q_gbp','1');
+if(sessionStorage.getItem('q_gbp')==='1')p.profile_visit='google_business';}catch(_){}
 if(a.hasAttribute('data-book')||h.indexOf('getsqr.co')>-1||h.indexOf('getsquire.com')>-1){ev='book_click';p.link_location=a.getAttribute('data-book')||p.link_location;}
 else if(a.hasAttribute('data-service')||a.closest('.qnav'))ev='service_click';
 else if(a.closest('.post,.rcard,.readnext'))ev='article_click';
