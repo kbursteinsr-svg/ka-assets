@@ -1,16 +1,12 @@
 """Editorial visuals for The Q Journal: photos, charts, diagrams, sources and related-article cards.
 
-Photos are AI photo illustrations generated for the journal (never presented as real people or real results).
-They are hosted on the Cloudflare Pages project q-journal-media and linked directly (absolute URLs).
-
-To add a photo: upload <name>.jpg, <name>.webp, <name>-640.jpg and <name>-640.webp to the q-journal-media Pages project
-under editorial/, then reference <name> here. Charts and diagrams are inline SVG built below.
+Pexels photos indexed by ID, height at width 800, and vertical focal position.
 """
 from html import escape as _e
 
 MEDIA_ORIGIN = "https://q-journal-media.pages.dev"   # Cloudflare Pages (Netlify host retired Dec 2026)
 ED = MEDIA_ORIGIN + "/editorial"   # absolute: Cloudflare Pages cannot proxy external hosts through _redirects
-PHOTO_CREDIT = "Photo illustration: The Q Journal"
+PHOTO_CREDIT = "Editorial photography · Pexels"
 
 # ---------- photos ----------
 PHOTOS = {
@@ -40,19 +36,37 @@ PHOTOS = {
 }
 
 # Pexels editorial stock. IDs correspond to https://www.pexels.com/photo/{id}/
-STOCK = {'barbershop': 1319460, 'beard-combing': 3998429, 'beard-fade': 3998415, 'beard-oil': 1484794, 'choosing': 3998408, 'clipper': 3998389, 'curly': 2379004, 'grooming-gifts': 1319460, 'grooming-shelf': 3993449, 'hair-system': 1453005, 'high-skin': 3998429, 'humid': 1040881, 'low-taper': 2076932, 'pomade-hands': 1805600, 'receding': 1484794, 'soft-wolf': 1040881, 'styling-products': 3998389, 'textured': 1453005}
+STOCK = {'beard-fade': (8867401, 534, 61),
+    'soft-wolf': (5617646, 1208, 22),
+    'curly-hair': (9604294, 534, 0),
+    'pomade-hands': (16372667, 1200, 47),
+    'textured-crop': (20655750, 1180, 23),
+    'clipper-guards': (10775080, 533, 50),
+    'choosing-a': (7697718, 533, 36),
+    'high-skin': (6487911, 1200, 55),
+    'hair-system': (23531621, 1199, 56),
+    'receding-hairline': (2380795, 533, 0),
+    'styling-products': (3944792, 518, 50),
+    'beard-oil': (30473035, 1200, 35),
+    'grooming-gifts': (3944746, 533, 50),
+    'grooming-shelf': (7327137, 532, 43),
+    'beard-combing': (5509059, 1200, 65),
+    'low-taper': (12074386, 640, 50),
+    'humid': (37825461, 1200, 26),
+    'barbershop': (3483779, 806, 52)}
+def details(name):
+    return next((value for key,value in STOCK.items() if name.startswith(key)), STOCK["barbershop"])
 def stock(name):
-    num=next((n for key,n in STOCK.items() if name.startswith(key)),1319460)
-    return f"/assets/q/{num}.webp"
+    return f"/assets/q/{details(name)[0]}.webp"
 def height(name):
-    return {2076932: 1200, 3998408: 533, 1453005: 533, 3998389: 1200, 3993449: 1200, 1484794: 1000, 2379004: 1208, 1040881: 1000, 1319460: 533, 1805600: 534, 3998415: 1200, 3998429: 1200}[int(stock(name).split('/')[-1][:-5])]
+    return details(name)[1]
 def photo(name,caption="",cls="ed",lazy=True,sizes=""):
     load='loading="lazy"' if lazy else 'fetchpriority="high"'
     return (f'<figure class="{cls}"><picture><img src="{stock(name)}" alt="" width="800" height="{height(name)}" '
-            f'style="width:100%;height:auto;max-height:480px;object-fit:cover;object-position:50% 36%" {load} decoding="async"></picture>'
+            f'style="width:100%;height:auto;max-height:480px;object-fit:cover;object-position:50% {details(name)[2]}%" {load} decoding="async"></picture>'
             '<figcaption><span>Editorial photography · Pexels</span></figcaption></figure>')
 def thumb(name):
-    return f'<picture><img src="{stock(name)}" alt="" width="800" height="{height(name)}" loading="lazy" decoding="async"></picture>'
+    return f'<picture><img src="{stock(name)}" alt="" width="800" height="{height(name)}" style="object-position:50% {details(name)[2]}%" loading="lazy" decoding="async"></picture>'
 
 # ---------- charts & diagrams (inline SVG, brand palette) ----------
 NAVY, BRASS, STONE, INK, MUTED = "#14202e", "#b08d57", "#f3f0ea", "#1b2735", "#6b7280"
@@ -285,7 +299,7 @@ CSS = r"""
 .rcard{text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.rcard img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .rcard span{padding:12px 14px 16px;color:var(--navy);font-weight:600;line-height:1.35}.rcard:hover{border-color:var(--brass)}
 .srcs{color:var(--muted);padding-left:20px}.srcs a{color:var(--navy)}
-.post .pthumb{margin:-22px -22px 16px;display:block;overflow:hidden;border-radius:14px 14px 0 0}.post .pthumb img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .5s}.post:hover .pthumb img{transform:scale(1.03)}
+.post .pthumb picture{display:block;width:100%;height:100%}.post .pthumb{aspect-ratio:1.6;margin:-22px -22px 16px;display:block;overflow:hidden;border-radius:14px 14px 0 0}.post .pthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.post:hover .pthumb img{transform:scale(1.03)}
 .trendsec .chart{max-width:780px;margin-inline:auto}
 .bars{display:grid;gap:10px;margin-top:16px}.bar{display:grid;grid-template-columns:minmax(0,13em) 1fr auto;gap:12px;align-items:center;font-size:.92rem;color:var(--ink)}
 .bar .bt{height:22px;background:var(--stone,#f3f0ea);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px}.bar b{font-weight:600;min-width:4.5em;text-align:right}
