@@ -19,7 +19,7 @@ SITE = {
     "site": "https://www.theqsalonsrq.com",
 }
 B = SITE
-IMG_HERO = "q/3998408"
+IMG_HERO = "mens-haircut-sarasota-silver-swept-back"
 IMG_SHARE = "/assets/the-q-journal-mens-grooming-share.jpg"
 TODAY = datetime.date.today().isoformat()
 BYLINE = "The Q Journal"
@@ -996,7 +996,7 @@ blog_index = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow"
 home = f"""
 <section class="hero2">
 <figure class="h2-media"><div class="h2-frame">
-<picture><img src="/assets/q/3998408.webp" width="800" height="533" fetchpriority="high" alt="Scissor work on a short cut"></picture>
+{pic(IMG_HERO, "Man with a swept-back men's haircut, natural silver kept, and a sculpted salt-and-pepper beard", 900, 1110, lazy=False)}
 <span class="h2-issue">The Q Journal · Issue 2026</span>
 </div></figure>
 <div class="h2-copy"><div class="h2-inner">
