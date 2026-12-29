@@ -381,7 +381,7 @@ def product_cards():
 def shop_section(title="Product picks", h2="Worth the shelf space."):
     return f"""<section class="sec on-dark" id="picks-teaser"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">{title}</p><h2>{h2}</h2></div>
-<p>The Q Journal's picks for men's hair, beards and Florida humidity, available on Amazon.</p></div>
+<p>The Q Journal's picks for men's hair, beards and Florida humidity, with guides to choosing the right finish.</p></div>
 <div class="products">{product_cards()}</div>
 <div class="acts"><a class="btn btn-brass" href="shop.html#picks">See all product picks {ARR}</a></div>
 <p class="disclose" style="color:var(--muted-d)">{AMZ_DISCLOSE}</p>
@@ -439,6 +439,8 @@ CLICK_TRACKING = """<script>document.addEventListener('click',function(e){var a=
 var h=a.href||'',t=(a.textContent||'').replace(/\\s+/g,' ').trim().slice(0,80),ev=null,
 p={link_text:t,link_url:h,link_location:a.closest('header')?'header':a.closest('footer')?'footer':'body',page_path:location.pathname};
 if(a.hasAttribute('data-book')||h.indexOf('getsqr.co')>-1||h.indexOf('getsquire.com')>-1){ev='book_click';p.link_location=a.getAttribute('data-book')||p.link_location;}
+else if(a.hasAttribute('data-service')||a.closest('.qnav'))ev='service_click';
+else if(a.closest('.post,.rcard,.readnext'))ev='article_click';
 else if(h.indexOf('tel:')===0)ev='call_click';
 else if(h.indexOf('mailto:')===0)ev='email_click';
 else if(/\\/(blog|grooming-guide|mens-grooming-gift-guide)$/.test(h))ev='article_click';
@@ -473,11 +475,38 @@ def redirects():
     lines.append(f"/booking {S.BOOK_URL} 302")
     return "\n".join(lines) + "\n"
 
-SERVICE_NAV = '<nav class="qnav" aria-label="Sarasota salon services"><a href="/skin-fade-sarasota">Skin fades</a><a href="/mens-facial-sarasota">Men’s facials</a><a href="/kids-haircut-sarasota">Kids’ cuts</a><a href="/gray-blending-sarasota">Gray blending</a></nav>'
-EXTRA_HEAD = '<style>.qnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px 12px;background:#f4f1eb;color:#162534}.qnav a{padding:10px 14px;border:1px solid #c7b89f;border-radius:30px;font:600 15px/1.4 sans-serif}.qnav a:hover,.qnav a:focus{background:#162534;color:white}.qsvc{max-width:760px;margin:auto;padding:42px 6%}.qsvc h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:16px 0}.qsvc h2{font-size:28px;margin:32px 0 8px}.qsvc p{font-size:18px;line-height:1.55;margin:16px 0}.qsvc p a{text-decoration:underline}.qsvc small{letter-spacing:2px}.qsvc hr{margin:28px 0}.qsvc .btn{margin:6px 0}.pthumb img{object-fit:cover;object-position:50% 38%}\n@media(max-width:740px){.book-bar{display:none!important}body{padding-bottom:0!important}.top .book-top{display:inline-flex!important;font-size:14px;padding:9px 13px}.top .brand-t{display:none}.post .pthumb,.post.lead .pthumb{height:auto!important;min-height:0!important;aspect-ratio:1.55!important}.post p{display:none}.post h3,.post.lead h3{font-size:23px!important;line-height:1.22}.hero2 .h2-media{order:2}.hero2 .h2-copy{order:1}.h2-frame{max-height:42vh}.qnav a{font-size:14px;padding:10px}.ed-hero img{max-height:34vh;object-fit:cover}}\n</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-V0NPW7N594"></script><script>\nwindow.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}\ngtag(\'js\',new Date());gtag(\'config\',\'G-V0NPW7N594\');\nlet depths=[25,50,75,90];addEventListener(\'scroll\',()=>{const d=document.documentElement.scrollHeight-innerHeight;if(d>0)while(depths.length&&scrollY*100/d>=depths[0])gtag(\'event\',\'reading_depth\',{percent_scrolled:depths.shift()})},{passive:true})\n</script>'
+SERVICE_NAV = '<nav class="qnav" aria-label="Sarasota salon services"><a href="/mens-haircut-sarasota">Men’s haircuts</a><a href="/skin-fade-sarasota">Skin fades</a><a href="/mens-facial-sarasota">Men’s facials</a><a href="/kids-haircut-sarasota">Kids’ cuts</a><a href="/gray-blending-sarasota">Gray blending</a></nav>'
+EXTRA_HEAD = '<style>.journal-path{padding:16px 20px;border-left:3px solid #ae8950;background:#f5f2ec}.journal-path a,.qsvc p a:not(.btn){text-decoration:underline;text-underline-offset:3px}.qnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px 12px;background:#f4f1eb;color:#162534}.qnav a{padding:10px 14px;border:1px solid #c7b89f;border-radius:30px;font:600 15px/1.4 sans-serif}.qnav a:hover,.qnav a:focus{background:#162534;color:white}.qsvc{max-width:760px;margin:auto;padding:42px 6%}.qsvc h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:16px 0}.qsvc h2{font-size:28px;margin:32px 0 8px}.qsvc p{font-size:18px;line-height:1.55;margin:16px 0}.qsvc p a{text-decoration:underline}.qsvc small{letter-spacing:2px}.qsvc hr{margin:28px 0}.qsvc .btn{margin:6px 0}.pthumb img{object-fit:cover;object-position:50% 38%}\n@media(max-width:740px){.book-bar{display:none!important}body{padding-bottom:0!important}.top .book-top{display:inline-flex!important;font-size:14px;padding:9px 13px}.top .brand-t{display:none}.post .pthumb,.post.lead .pthumb{height:auto!important;min-height:0!important;aspect-ratio:1.55!important}.post p{display:none}.post h3,.post.lead h3{font-size:23px!important;line-height:1.22}.hero2 .h2-media{order:2}.hero2 .h2-copy{order:1}.h2-frame{max-height:42vh}.qnav a{font-size:14px;padding:10px}.ed-hero img{max-height:34vh;object-fit:cover}}\n</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-V0NPW7N594"></script><script>\nwindow.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}\ngtag(\'js\',new Date());gtag(\'config\',\'G-V0NPW7N594\');\nlet depths=[25,50,75,90];addEventListener(\'scroll\',()=>{const d=document.documentElement.scrollHeight-innerHeight;if(d>0)while(depths.length&&scrollY*100/d>=depths[0])gtag(\'event\',\'reading_depth\',{percent_scrolled:depths.shift()})},{passive:true})\n</script>'
+
+def journal_path(path):
+    target,copy={
+        "how-to-trim-beard": ("mens-facial", "Wear a beard? See what to expect from a {} before you book."),
+        "beard-oil-vs-beard-balm": ("mens-facial", "For the skin underneath your beard, explore our {}."),
+        "what-haircut-do-girls-like": ("mens-haircut", "Save two looks you like. At your {}, show Susy which details you want to keep and how much time you spend styling."),
+        "curly-haircuts-for-men": ("skin-fade", "Keeping your curls on top? Compare {} and decide how much length to leave at the temples."),
+        "fade-vs-taper-which-is-better": ("skin-fade", "Ready to choose a height? See our guide to {} and bring a side view of your preferred cut."),
+        "3-2-1-rule-mens-haircuts": ("skin-fade", "Prefer a closer finish than a number one? Explore {} before choosing your guard lengths."),
+        "best-pomade-for-men": ("mens-haircut", "Want to see the finish on your own hair? The executive option for a {} includes a shampoo and styled finish."),
+        "pomade-vs-clay-vs-gel": ("mens-haircut", "Bring your everyday product to your {} and ask how to recreate the finish at home."),
+        "mens-perm-guide": ("mens-haircut", "Already have a perm? When planning a {}, bring a photo of how your curls sit when dry."),
+        "toupee-hair-system-guide": ("mens-haircut", "Considering a shorter cut first? Explore options for a {} using your natural hair."),
+        "haircuts-for-receding-hairline": ("mens-haircut", "Bring a photo of your usual part to your {} so Susy can see where you want more coverage."),
+        "mens-grooming-gift-guide": ("mens-facial", "Prefer time in the chair? See what’s included in a {}."),
+        "grooming-guide": ("mens-facial", "Want a skin care appointment alongside your cut? Explore our {}."),
+    }.get(path.removesuffix(".html"), ("mens-haircut", "Bring your reference photos to your {} and talk through the shape before the first cut."))
+    label={"mens-haircut":"men’s haircut in downtown Sarasota","skin-fade":"skin fades and tapers in Sarasota","mens-facial":"men’s facial in Sarasota"}[target]
+    link=f'<a data-service href="/{target}-sarasota">{label}</a>'
+    return '<p class="journal-path">'+copy.format(link)+'</p>'
 
 def page(path, title, desc, body, crumb="", og_type="website"):
-    if path in ('blog.html','index.html', S.SALON_PATH):
+    reads={"skin-fade-sarasota.html":("fade-vs-taper-which-is-better","Compare a taper with a fade"),"kids-haircut-sarasota.html":("3-2-1-rule-mens-haircuts","Learn what clipper numbers mean"),"mens-facial-sarasota.html":("grooming-guide","Build a simple grooming routine")}
+    if path in reads:
+        slug,label=reads[path]
+        more=f'<p><a href="/{slug}">{label}</a></p>'
+        if path=="mens-facial-sarasota.html":
+            more+='<p>For daily care between visits, see the <a href="https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men">American Academy of Dermatology’s skin care tips for men</a>.</p>'
+        body=body.replace('</article>',more+'</article>')
+    if path in ('blog.html' ,'index.html', S.SALON_PATH):
         body=body.replace('</section>', '</section>'+SERVICE_NAV, 1)
     else:
         body+=SERVICE_NAV
@@ -527,7 +556,7 @@ guide = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Groo
 <section class="sec"><div class="wrap split"><div class="sticky"><div class="side"><p class="eyebrow">In this guide</p>
 {"".join(f'<p style="margin-top:10px"><a class="link" href="#tip-{i}">{t}</a></p>' for i, (t, _) in enumerate(GUIDE, 1))}</div></div>
 <div class="prose">{"".join(f'<h2 id="tip-{i}">{t}</h2><p>{b}</p>' for i, (t, b) in enumerate(GUIDE, 1))}
-{V.sources_block("grooming-guide.html")}
+{journal_path("grooming-guide.html")}{V.sources_block("grooming-guide.html")}
 {GUIDE_RELATED}
 <h2>More from the journal</h2><div class="related">{"".join(f'<a href="{h}">{t}</a>' for h, t in SEO_LINKS if h != "grooming-guide.html")}</div></div></div></section>
 <script type="application/ld+json">{json.dumps(guide_article, ensure_ascii=False)}</script>
@@ -557,7 +586,7 @@ BLOG_POSTS = [
             ("Pomade: shine and a clean, combed look", "Pomade gives medium hold with a glossy finish, which is why it's the classic barbershop product for side parts, pompadours and slick-backs. It stays workable, so you can re-comb it at lunch. The tradeoff is weight: on fine hair it can flatten, and in heavy humidity a high-shine style can start to look greasy by the afternoon. Use less than you think, warmed between your palms, and comb it through damp-dry hair.", [2, 3]),
             ("Clay: matte hold for texture", "Clay is the go-to for modern cuts: textured crops, fringes and anything with movement on top. It dries matte, adds thickness and holds shape without looking like product. It's also the most forgiving in humidity, because the hold doesn't depend on shine. Work a fingertip of it through dry hair, then twist and pinch for separation.", [1]),
             ("Gel: maximum hold, wet look", "Gel sets hard and holds longest, which makes it the pick for sharp, structured styles and for anyone who needs the look to survive a full day outside. Modern gels don't have to flake or crunch: look for alcohol-free formulas. Apply to damp hair, style once, and leave it alone while it sets.", [12]),
-            ("Powder: lift without weight", "Styling powder is the answer for fine or flat hair. A pinch at the roots adds volume and grip with a natural matte look, and it adds almost no weight, so it doesn't fall in damp air the way a heavy product can. It's also a good base under clay for extra height.", [13]),
+            ("Texture powder vs pomade for fine hair", "Choose texture powder for lift at the roots and a dry finish. Choose a light pomade for a defined part or a smoother surface. A pinch of powder at the roots adds volume and grip with a natural matte look, and it adds almost no weight, so it doesn't fall in damp air the way a heavy product can. It's also a good base under clay for extra height.", [13]),
             ("How to pick in ten seconds", "Look at your haircut, not the label. If it was cut to be combed, choose pomade. If it was cut to be messy or textured, choose clay, plus powder if your hair is fine. If it has to stay put no matter what, choose gel. And whatever you use, start with a pea-sized amount: you can always add, but too much is the most common reason a style falls by noon.", []),
         ],
         "faq": [
@@ -715,7 +744,7 @@ NEW_POSTS = [
     },
     {
         "path": "best-pomade-for-men.html",
-        "title": "Best Pomade for Men, by Hair Type and Hairstyle · The Q Journal",
+        "title": "Best Pomade for Men by Hair Type, Hold and Shine | The Q Journal",
         "meta": "How to pick the best pomade for your hair: oil-based vs water-based, hold and shine for thick, fine, curly and gray hair, how much to use, and how to wash it out.",
         "crumb": "Best pomade for men",
         "eyebrow": "Styling · Buyer's guide",
@@ -868,7 +897,7 @@ NEW_POSTS = [
             "They're a non-surgical option for men with advanced thinning or a bald area. They don't regrow anything, and they need regular upkeep, so it helps to know what you're signing up for.",
         ],
         "sections": [
-            ("The three main base types", "The base is the thin layer the hair is attached to, and it decides how natural the system looks and how long it lasts. Lace bases are breathable and give the most natural hairline, but they're delicate. Skin, or poly, bases look like scalp and are easiest to clean and attach, but are warmer to wear. Mono bases are a sturdier mesh in between. Many systems combine them: lace at the front for the hairline, poly at the back for durability.", []),
+            ("What is a toupee? Three types of hair system bases", "A toupee is a hairpiece that covers part of the scalp. The base is the thin layer the hair is attached to, and it decides how natural the system looks and how long it lasts. Lace bases are breathable and give the most natural hairline, but they're delicate. Skin, or poly, bases look like scalp and are easiest to clean and attach, but are warmer to wear. Mono bases are a sturdier mesh in between. Many systems combine them: lace at the front for the hairline, poly at the back for durability.", []),
             ("How they're attached", "Most are worn with tape or a liquid adhesive, applied to a cleanly shaved area of the scalp. Tape is easier to remove and reapply; adhesive holds longer. Clip-in systems exist for partial thinning and can be taken off daily. Attachment is usually redone every two to four weeks, when the system is removed, cleaned and the scalp is shaved again.", []),
             ("How long a system lasts", "It depends on the base and how it's treated. Ultra-thin, most natural-looking bases may last a few months; sturdier bases can last much longer. Sun, salt water, chlorine and heat all shorten the life of the hair, which matters in Florida. Most wearers keep a second system so one can be serviced while the other is worn.", [7]),
             ("Getting one that looks real", "The hairline, density and color matter most. Ask for slightly lower density than you think you want: real hair isn't uniformly thick, and an overly full system is what gives it away. Have it cut in by someone experienced with hair systems so it blends with the hair at your sides and back, and keep your own hair cut on the same schedule.", []),
@@ -969,7 +998,8 @@ def blog_post(p):
 {V.hero_banner(p['path'])}
 <section class="sec"><div class="wrap split"><div class="sticky"><div class="side"><p class="eyebrow">In this guide</p>{toc}</div></div>
 <div class="prose">{"".join(f"<p>{esc(x)}</p>" for x in p['intro'])}
-<p class="disclose muted">{AMZ_DISCLOSE} Links open Amazon, where current prices and availability are shown.</p>
+{journal_path(p["path"])}
+<p class="disclose muted">{AMZ_DISCLOSE} Product links to Amazon show current prices and availability.</p>
 {"".join(V.render_inline(t) for t in inl.get(0, []))}
 {secs}
 <h2>Questions</h2><div class="faq">{faq_html}</div>
@@ -982,8 +1012,8 @@ def blog_post(p):
 {S.book_strip("article")}
 {journal_cta()}"""
 
-blog_index = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">The Q Journal</p><h1>Notes on men's grooming.</h1>
-<p class="lede">Grooming advice, product picks and seasonal guides for men, written for Florida sun and humidity.</p>
+blog_index = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">The Q Journal</p><h1>Men’s haircut and grooming guides.</h1>
+<p class="lede">Grooming advice, product picks and seasonal guides for men, written for Florida sun and humidity. Visiting the salon? <a data-service href="/mens-haircut-sarasota">See Sarasota services and book with Susy</a>.</p>
 {byline()}</div></section>
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">All articles</p><h2>Latest from the journal.</h2></div><p>New guides are added through the year.</p></div>
@@ -1052,9 +1082,14 @@ shop = f"""
 {shop_section("Shop by need", "Start with what you need.")}
 <section class="sec" id="picks"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">The Q Journal picks</p><h2>What to use day to day</h2></div>
-<p>Pomades, beard care, scalp care, skin care, fragrance and a trimmer for upkeep between haircuts.</p></div>
-<p class="disclose muted">{AMZ_DISCLOSE} Links open Amazon, where current prices and availability are shown.</p>
-{affiliate_grid()}
+<p>Choose a product by the finish you want and the time you have each morning.</p></div>
+<p class="disclose muted">{AMZ_DISCLOSE} Product links to Amazon show current prices and availability.</p>
+{affiliate_grid() or """
+<div class="prose">
+<h3 id="styling">Styling</h3><p>For a smooth side part, start with a light pomade. For volume without shine, compare <a href="/pomade-vs-clay-vs-gel">texture powder, clay, gel and pomade</a>. For a combed finish, choose a <a href="/best-pomade-for-men">pomade for your hair type</a>.</p>
+<h3 id="beard-care">Beard care</h3><p>Choose oil for softness or balm for a little hold. See <a href="/beard-oil-vs-beard-balm">how to apply each one</a> and <a href="/how-to-trim-beard">how to shape your neckline</a>.</p>
+<h3 id="hair-scalp">Hair and scalp</h3><p>For fine hair, start with a light conditioner on the ends. If your priority is coverage, see <a href="/haircuts-for-receding-hairline">cuts that work with a receding hairline</a>. For a broader routine, browse <a href="/grooming-guide">eight grooming habits</a>.</p>
+</div>""" }
 </div></section>
 {S.book_strip("shop")}
 {journal_cta("Not sure which product suits you? The grooming guide and gift guide explain what each one does.")}
@@ -1082,7 +1117,7 @@ about = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Abou
 SERVICE_PAGES = [('skin-fade-sarasota.html', 'Skin fades and tapers in Sarasota | The Q Salon for Men', 'Compare low, mid and high skin fades with a taper. Book a men’s haircut with Susy at The Q Salon in downtown Sarasota, FL.', '<article class="qsvc"><small>THE Q SALON FOR MEN · SARASOTA</small><h1>Skin fades and tapers in Sarasota</h1><p>Want the sides clean but the curls on top untouched? Tell Susy where you want the shortest section to stop. A low skin fade keeps that transition close to the ear. A higher fade opens up more of the sides.</p><a class="btn btn-brass" data-book="service" href="https://getsqr.co/susy-r-6">See prices &amp; times →</a><p>Monday to Friday, 8:30 AM to 2:30 PM<br/>By appointment · <a href="tel:+19413402389">941-340-2389</a></p><hr/><h2>Should I ask for a taper or a fade?</h2><p>Choose a taper if you want a subtle cleanup at the temples and neckline. For a close finish that wraps around the sides and back, ask for a skin fade. Height and closeness are separate decisions.</p><h2>What should I show Susy?</h2><p>Bring a side view and a photo of the back. Point out how much length you want over the temples, especially if you wear glasses.</p><p><a href="/fade-vs-taper-which-is-better">Compare a fade and a taper →</a></p><a class="btn btn-brass" data-book="service-bottom" href="https://getsqr.co/susy-r-6">Book with Susy →</a></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Skin fades", "url": "https://www.theqsalonsrq.com/skin-fade-sarasota", "areaServed": "Sarasota, FL", "provider": {"@type": "HairSalon", "name": "The Q Salon for Men", "url": "https://www.theqsalonsrq.com/"}}</script>', 'Skin fades', 'website'), ('mens-facial-sarasota.html', 'Men’s facials in downtown Sarasota | The Q Salon for Men', 'Book a gentleman’s facial with a hot towel in downtown Sarasota. Pair your facial with a men’s haircut at The Q Salon.', '<article class="qsvc"><small>THE Q SALON FOR MEN · SARASOTA</small><h1>Men’s facials in downtown Sarasota</h1><p>The gentleman’s facial at The Q pairs a cleanse and exfoliation with a hot towel and moisturizer. You can combine it with a haircut during a weekday visit to Susy’s private salon.</p><a class="btn btn-brass" data-book="service" href="https://getsqr.co/susy-r-6">See prices &amp; times →</a><p>Monday to Friday, 8:30 AM to 2:30 PM<br/>By appointment · <a href="tel:+19413402389">941-340-2389</a></p><hr/><h2>How do I book a haircut and facial together?</h2><p>Check both services in Squire before choosing your time. If you only see a slot for the haircut, call Susy first so she can allow time for both.</p><h2>What if I wear a beard?</h2><p>Tell Susy which areas you want her to focus on and how you normally care for the skin around your beard. Mention any products you prefer to avoid before the cleanse.</p><p><a href="/mens-haircut-sarasota">Explore haircut options →</a></p><a class="btn btn-brass" data-book="service-bottom" href="https://getsqr.co/susy-r-6">Book with Susy →</a></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Men\\u2019s facials", "url": "https://www.theqsalonsrq.com/mens-facial-sarasota", "areaServed": "Sarasota, FL", "provider": {"@type": "HairSalon", "name": "The Q Salon for Men", "url": "https://www.theqsalonsrq.com/"}}</script>', 'Men’s facials', 'website'), ('kids-haircut-sarasota.html', 'Kids’ haircuts in Sarasota for children under 12 | The Q Salon for Men', 'Book a kids’ haircut for a child under 12 in downtown Sarasota. Plan back-to-back father and son haircuts with Susy.', '<article class="qsvc"><small>THE Q SALON FOR MEN · SARASOTA</small><h1>Kids’ haircuts in Sarasota for children under 12</h1><p>One chair means your child sees the same stylist from the first conversation to the final trim. Susy offers kids’ cuts for children under 12 in her private downtown Sarasota salon.</p><a class="btn btn-brass" data-book="service" href="https://getsqr.co/susy-r-6">See prices &amp; times →</a><p>Monday to Friday, 8:30 AM to 2:30 PM<br/>By appointment · <a href="tel:+19413402389">941-340-2389</a></p><hr/><h2>Can I book a father and son haircut?</h2><p>Reserve two consecutive appointments, one for each cut. Check the children’s option and your own haircut in Squire. Call if you need help matching the times.</p><h2>How can I prepare for the haircut?</h2><p>Bring a picture of a length your child liked. Decide together whether the hair should sit above the ears or cover them. If the buzz of clippers bothers your child, tell Susy before she starts.</p><p><a href="/mens-haircut-sarasota">Choose an adult haircut →</a></p><a class="btn btn-brass" data-book="service-bottom" href="https://getsqr.co/susy-r-6">Book with Susy →</a></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Kids\\u2019 cuts", "url": "https://www.theqsalonsrq.com/kids-haircut-sarasota", "areaServed": "Sarasota, FL", "provider": {"@type": "HairSalon", "name": "The Q Salon for Men", "url": "https://www.theqsalonsrq.com/"}}</script>', 'Kids’ cuts', 'website')]
 PAGES = SERVICE_PAGES + [  # (path, <title>, meta description, body, breadcrumb label, og:type)
     ("index.html", "The Q Salon for Men, Sarasota · Men's Haircuts & The Q Journal", "The Q Salon for Men: private one-chair men's salon in downtown Sarasota. Book your cut with master stylist Susy, plus haircut, beard and grooming guides.", home, "", "website"),
-    (S.SALON_PATH, "Men's Haircut Sarasota, FL · The Q Salon for Men", "Men's haircuts in downtown Sarasota: cuts, skin fades, gray blending, facials and kids' cuts by master stylist Susy. Mon-Fri by appointment. Book your cut.", SALON_BODY, "The Salon", "website"),
+    (S.SALON_PATH, "Men’s Haircuts in Downtown Sarasota, FL | The Q Salon for Men", "Men's haircuts in downtown Sarasota: cuts, skin fades, gray blending, facials and kids' cuts by master stylist Susy. Mon-Fri by appointment. Book your cut.", SALON_BODY, "The Salon", "website"),
     (S.GRAY_PATH, "Gray Blending for Men in Sarasota, FL · The Q Salon for Men", "Gray blending for men in downtown Sarasota: Natural Look Color softens gray so it looks like your own hair, not dyed. Private one-chair salon, master stylist Susy, Mon-Fri by appointment.", GRAY_BODY, "Gray Blending", "website"),
     ("blog.html", "Men's Grooming Articles & Haircut Guides · The Q Journal", "Every guide from The Q Journal: men's haircuts by face shape, fades and tapers, hair products, beard care, thinning hair and seasonal gift guides.", blog_index, "Journal", "website"),
     ("grooming-guide.html", "Men's Grooming Tips: 8 Habits Worth Keeping · The Q Journal", GUIDE_META, guide.replace(GUIDE_RELATED, related_cards(V.PLAN["grooming-guide.html"]["related"])), "Grooming guide", "article"),
