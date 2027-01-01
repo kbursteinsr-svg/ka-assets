@@ -1,0 +1,20 @@
+[
+ {"id":"qj-perm-ready","tpl":"qj-list","photo":"img/soft-wolf-cut-street.jpg","kicker":"Men's perm guide","headline":"Is your hair ready for a perm?","size":68,
+  "items":[["Enough length on top","It has to wrap around a rod. Grow the top out first."],["Shorter top?","A loose wave or root perm is realistic."],["Want spirals?","A spiral needs medium to long hair."],["Wait if","Hair is recently bleached, breaking or very dry."],["Sensitive scalp?","Talk to a dermatologist before booking one."]],
+  "article":"mens-perm-guide","board":"226235649970704481",
+  "title":"Men's Perm Guide: Is Your Hair Ready for a Perm?",
+  "description":"A men's perm needs enough length on top to wrap around a rod, and a spiral perm needs medium to long hair. Wait if your hair is recently bleached or breaking, and talk to a dermatologist first if your scalp is sensitive.",
+  "alt":"Man with a soft, textured wolf cut on a city street"},
+ {"id":"qj-toupee-real","tpl":"qj-list","photo":"img/low-taper-barber-chair.jpg","kicker":"Men's hair systems","headline":"Make it look real, make it last","size":66,
+  "items":[["Go a little thinner","Slightly lower density than you think looks most natural."],["Get it cut in","By someone experienced with hair systems, blended to your sides."],["Keep a spare","One gets serviced while you wear the other."],["The Florida factor","Sun, salt water, chlorine and heat shorten its life."],["Base matters","Ultra-thin bases last months. Sturdier ones last longer."]],
+  "article":"toupee-hair-system-guide","board":"226235649970704484",
+  "title":"Hair Systems for Men: How to Make a Toupee Look Real and Last",
+  "description":"The most natural-looking hair system has slightly lower density than you'd expect and is cut in to blend with your sides. Sun, salt water, chlorine and heat all shorten a toupee's life, so most wearers keep a spare.",
+  "alt":"Man in a barber chair with a clean low taper"},
+ {"id":"qj-321-suits","tpl":"qj-list","photo":"img/textured-crop-rooftop.jpg","kicker":"The 3-2-1 haircut rule","headline":"Who the 3-2-1 suits","size":72,
+  "items":[["Low maintenance","Short enough to need almost no styling."],["Heat and humidity","An easy cut for long Florida summers."],["Thinning on top","Short, even length makes thinning less noticeable."],["Round face?","Keep a bit more on top and ask for a 4-2-1."],["The lengths","#3 top about 9.5 mm, #2 sides 6 mm, #1 edges 3 mm."]],
+  "article":"3-2-1-rule-mens-haircuts","board":"226235649970704481",
+  "title":"3-2-1 Haircut Rule: Who It Suits and When to Ask for a 4-2-1",
+  "description":"The 3-2-1 haircut suits men who want low maintenance, live with heat and humidity, or are thinning on top. On a round face, keep a little more length on top and ask for a 4-2-1.",
+  "alt":"Man with a short textured crop on a rooftop"}
+]
